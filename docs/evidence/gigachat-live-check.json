@@ -1,0 +1,11 @@
+{
+  "checked_date": "2026-12-10",
+  "connection": "POST /api/ai/connection HTTP 200; confirmed by user",
+  "generation_before_fix": "User reported invalid JSON error; no quest created",
+  "raw_reply_before_fix": null,
+  "usage_before_fix": null,
+  "fix": "response_format json_schema strict; single fenced JSON block; invalid reply history",
+  "live_generation_after_fix": "Second attempt stalled; no saved result before update; user reported prolonged wait",
+  "authorization": "four total completion calls allowed by user, including first failed attempt",
+  "final_fix": "Overall 180-second cancellation with no automatic retry; 41 tests per database"
+}

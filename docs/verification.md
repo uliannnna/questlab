@@ -1,4 +1,28 @@
-# Фактическая проверка версии 1.1
+# Локальная проверка Windows и GitHub — 10 декабря 2026 года
+
+После живой ошибки JSON установлен response_format json_schema и добавлена проверка разметки ответа. Окончательный прогон после общего таймаута: **41 passed на SQLite (16.46 s) и 41 passed на PostgreSQL (18.37 s)**. Журналы: evidence/pytest-windows-sqlite-final.xml и evidence/pytest-windows-postgresql-final.xml. CI исправления успешен: https://github.com/uliannnna/questlab/actions/runs/48567296301; журналы evidence/github-ci-final-code.json и .txt.
+
+Живой OAuth/models подтверждён HTTP 200 и пользователем. Первая генерация отклонена как некорректный JSON; её сырой ответ и usage до исправления не сохранялись. Повторная попытка затянулась, в истории успешного ответа нет. Введён общий предел 180 секунд с отменой запросов без автоматического повтора; регрессия подтверждает один вызов и освобождение ожидания. Генерация, уточнение и наводка пока не подтверждены. Ключ не читался и не сохранялся.
+
+| Проверка | Реальный результат | Свидетельство |
+|---|---|---|
+| Docker Desktop / Compose | Engine 29.4.3, Compose v5.1.3; app/db healthy | evidence/docker-windows-start.txt |
+| HTTP health | status=ok, version=1.1.0, database=postgresql | evidence/health-windows-postgresql.json |
+| PostgreSQL 17 | 39 passed, 1 warning, 15.36 s; отдельная questlab_test | evidence/pytest-windows-postgresql.xml и .txt |
+| SQLite Windows / Python 3.14 | 39 passed, 1 warning, 15.69 s; отдельное .venv | evidence/pytest-windows-sqlite.xml и .txt |
+| Перезапуск app | Сохранены этап 1, 100 баллов и журнал; итог 300/300, результат виден автору | evidence/docker-persistence-smoke.json |
+| GitHub | https://github.com/uliannnna/questlab, private | Проверено GitHub CLI |
+| GitHub CI | Успех: SQLite, PostgreSQL, JS, Docker build и container smoke | evidence/github-ci-success.json и .txt |
+| UI на Windows | Не завершён: средство управления не смогло захватить окно Edge | Не подменяется API-проверкой |
+| Живой GigaChat | Пока не подтверждён; ключ вводит пользователь в приложении | MockTransport не считается live |
+
+CI: https://github.com/uliannnna/questlab/actions/runs/48561126982.
+
+Рабочий адрес контейнерной версии: http://127.0.0.1:8001. Порт 8000 уже занят прежним экземпляром на SQLite; его процесс и данные сохранены. Для повторного Compose-запуска на Windows задайте `$env:APP_PORT='8001'`. `.env` создан без перезаписи; пароль случайный URL-safe и не выведен. Тома не удалялись. Ключи и cookie не включены в Git. Полный цикл новой проверки выполнен через реальный HTTP API, исторический браузерный сценарий ниже относится к предыдущей среде.
+
+## Историческая проверка версии 1.1 до локального запуска
+
+### Фактическая проверка версии 1.1
 
 Дата: 9 декабря 2026 года. Результаты относятся к локальному приложению.
 

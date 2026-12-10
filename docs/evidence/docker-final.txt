@@ -1,0 +1,89 @@
+db-1   | This user must also own the server process.
+db-1   |
+db-1   | The database cluster will be initialized with locale "en_US.utf8".
+db-1   | The default database encoding has accordingly been set to "UTF8".
+app-1  | INFO:     Started server process [1]
+db-1   | The default text search configuration will be set to "english".
+db-1   |
+app-1  | INFO:     Waiting for application startup.
+db-1   | Data page checksums are disabled.
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+db-1   |
+app-1  | INFO:     127.0.0.1:43936 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1   | creating subdirectories ... ok
+app-1  | INFO:     127.0.0.1:50818 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | selecting dynamic shared memory implementation ... posix
+db-1   | selecting default "max_connections" ... 100
+db-1   | selecting default "shared_buffers" ... 128MB
+db-1   | selecting default time zone ... UTC
+db-1   | creating configuration files ... ok
+app-1  | INFO:     127.0.0.1:49722 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | running bootstrap script ... ok
+app-1  | INFO:     127.0.0.1:42244 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | sh: line 0: locale: not found
+app-1  | INFO:     127.0.0.1:41208 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | 2026-12-09 19:51:38.024 UTC [36] WARNING:  no usable system locales were found
+db-1   | performing post-bootstrap initialization ... ok
+db-1   | initdb: warning: enabling "trust" authentication for local connections
+db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1   | syncing data to disk ... ok
+db-1   |
+db-1   |
+db-1   | Success. You can now start the database server using:
+db-1   |
+db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1   |
+db-1   | waiting for server to start....2026-12-09 19:51:39.100 UTC [42] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1   | 2026-12-09 19:51:39.105 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-09 19:51:39.116 UTC [45] LOG:  database system was shut down at 2026-12-09 19:51:38 UTC
+db-1   | 2026-12-09 19:51:39.123 UTC [42] LOG:  database system is ready to accept connections
+db-1   |  done
+db-1   | server started
+db-1   | CREATE DATABASE
+db-1   |
+db-1   |
+db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1   |
+db-1   | waiting for server to shut down....2026-12-09 19:51:39.256 UTC [42] LOG:  received fast shutdown request
+db-1   | 2026-12-09 19:51:39.261 UTC [42] LOG:  aborting any active transactions
+db-1   | 2026-12-09 19:51:39.263 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+db-1   | 2026-12-09 19:51:39.264 UTC [43] LOG:  shutting down
+db-1   | 2026-12-09 19:51:39.267 UTC [43] LOG:  checkpoint starting: shutdown immediate
+db-1   | 2026-12-09 19:51:39.537 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.019 s, sync=0.235 s, total=0.274 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C28, redo lsn=0/1942C28
+db-1   | 2026-12-09 19:51:39.542 UTC [42] LOG:  database system is shut down
+db-1   |  done
+db-1   | server stopped
+db-1   |
+db-1   | PostgreSQL init process complete; ready for start up.
+db-1   |
+db-1   | 2026-12-09 19:51:39.581 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1   | 2026-12-09 19:51:39.581 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-09 19:51:39.581 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-09 19:51:39.589 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-09 19:51:39.604 UTC [58] LOG:  database system was shut down at 2026-12-09 19:51:39 UTC
+db-1   | 2026-12-09 19:51:39.615 UTC [1] LOG:  database system is ready to accept connections
+db-1   | 2026-12-09 19:54:05.198 UTC [304] ERROR:  duplicate key value violates unique constraint "users_email_key"
+db-1   | 2026-12-09 19:54:05.198 UTC [304] DETAIL:  Key (email)=(author@test.local) already exists.
+db-1   | 2026-12-09 19:54:05.198 UTC [304] STATEMENT:  INSERT INTO users (email, name, password_hash, created_at) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::INTEGER) RETURNING users.id
+db-1   | 2026-12-09 19:56:39.113 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-09 19:59:10.544 UTC [56] LOG:  checkpoint complete: wrote 1489 buffers (9.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=149.605 s, sync=1.764 s, total=151.437 s; sync files=1688, longest=0.094 s, average=0.002 s; distance=14075 kB, estimate=14075 kB; lsn=0/2701AA0, redo lsn=0/2701A10
+db-1   | 2026-12-10 13:57:17.677 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-10 13:57:20.959 UTC [56] LOG:  checkpoint complete: wrote 33 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.232 s, sync=0.024 s, total=3.283 s; sync files=26, longest=0.009 s, average=0.001 s; distance=23 kB, estimate=12670 kB; lsn=0/2707690, redo lsn=0/2707638
+db-1   | 2026-12-10 14:02:18.042 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-10 14:02:18.922 UTC [56] LOG:  checkpoint complete: wrote 9 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.808 s, sync=0.014 s, total=0.881 s; sync files=7, longest=0.007 s, average=0.002 s; distance=2 kB, estimate=11403 kB; lsn=0/27080A8, redo lsn=0/2708050
+db-1   | 2026-12-10 14:06:23.459 UTC [4813] ERROR:  duplicate key value violates unique constraint "users_email_key"
+db-1   | 2026-12-10 14:06:23.459 UTC [4813] DETAIL:  Key (email)=(author@test.local) already exists.
+db-1   | 2026-12-10 14:06:23.459 UTC [4813] STATEMENT:  INSERT INTO users (email, name, password_hash, created_at) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::INTEGER) RETURNING users.id
+db-1   | 2026-12-10 14:07:18.957 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-10 14:08:13.874 UTC [56] LOG:  checkpoint complete: wrote 534 buffers (3.3%); 0 WAL file(s) added, 0 removed, 1 recycled; write=53.571 s, sync=1.296 s, total=54.917 s; sync files=1362, longest=0.014 s, average=0.001 s; distance=9475 kB, estimate=11210 kB; lsn=0/305E370, redo lsn=0/3048D60
+db-1   | 2026-12-10 14:12:18.950 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-10 14:12:19.592 UTC [56] LOG:  checkpoint complete: wrote 7 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.606 s, sync=0.015 s, total=0.642 s; sync files=6, longest=0.007 s, average=0.003 s; distance=86 kB, estimate=10098 kB; lsn=0/305E7B8, redo lsn=0/305E760
+db-1   | 2026-12-10 14:17:18.664 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-10 14:17:19.061 UTC [56] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.310 s, sync=0.020 s, total=0.397 s; sync files=4, longest=0.010 s, average=0.005 s; distance=3 kB, estimate=9088 kB; lsn=0/305F498, redo lsn=0/305F440
+db-1   | 2026-12-10 14:20:45.161 UTC [6095] ERROR:  duplicate key value violates unique constraint "users_email_key"
+db-1   | 2026-12-10 14:20:45.161 UTC [6095] DETAIL:  Key (email)=(author@test.local) already exists.
+db-1   | 2026-12-10 14:20:45.161 UTC [6095] STATEMENT:  INSERT INTO users (email, name, password_hash, created_at) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::INTEGER) RETURNING users.id
+db-1   | 2026-12-10 14:23:26.353 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-10 14:24:04.226 UTC [56] LOG:  checkpoint complete: wrote 365 buffers (2.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=36.664 s, sync=1.168 s, total=37.874 s; sync files=1367, longest=0.021 s, average=0.001 s; distance=9508 kB, estimate=9508 kB; lsn=0/39C8178, redo lsn=0/39A8500

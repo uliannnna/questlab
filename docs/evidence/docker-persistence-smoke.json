@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-10T13:56:24.076050+00:00",
+  "base_url": "http://127.0.0.1:8001",
+  "method": "HTTP API smoke on running Docker containers; not a new browser UI test",
+  "health": {
+    "status": "ok",
+    "version": "1.1.0",
+    "database": "postgresql"
+  },
+  "quest_id": 4,
+  "code": "031F0C29",
+  "before_restart": {
+    "id": 1,
+    "current": 1,
+    "score": 100,
+    "journal": [
+      {
+        "title": "Проверка 1",
+        "text": "Проверка этапа 1 выполнена."
+      }
+    ]
+  },
+  "after_restart": {
+    "id": 1,
+    "current": 1,
+    "score": 100,
+    "journal": [
+      {
+        "title": "Проверка 1",
+        "text": "Проверка этапа 1 выполнена."
+      }
+    ]
+  },
+  "finished": true,
+  "score": 300,
+  "author_results_verified": true
+}

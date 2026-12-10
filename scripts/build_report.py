@@ -32,6 +32,7 @@ SOURCES={
  '6':('GigaChat. Авторизация и URL','https://developers.sber.ru/docs/ru/gigachat/api/reference/rest/gigachat-api'),
  '7':('GigaChat. Сертификаты','https://developers.sber.ru/docs/ru/gigachat/certificates'),
  '8':('GigaChat. Генерация ответа','https://developers.sber.ru/docs/ru/gigachat/api/reference/rest/post-chat'),
+ '9':('GigaChat. Генерация структурированных данных','https://developers.sber.ru/docs/ru/gigachat/guides/structured-output'),
 }
 
 from report_content import build
@@ -41,7 +42,7 @@ build(globals())
 def export_text():
     (DOCS/'prompts.json').write_text(json.dumps(list(PROMPTS.values()),ensure_ascii=False,indent=2),encoding='utf-8')
     md=['# КвестЛаб. Отчёт по разработке программного продукта','',
-        '9 декабря 2026 года. Учебный проект по промпт-инжинирингу.','',
+        '10 декабря 2026 года. Учебный проект по промпт-инжинирингу.','',
         'В отчёте приведены рабочие формулировки промптов для воспроизведения этапов и фактические уточнения из переписки; это не дословная стенограмма. Результаты и проверки относятся к созданной версии 1.1; планы и внешние проверки отмечены отдельно.','']
     for b in BLOCKS:
         kind=b[0]
@@ -72,7 +73,7 @@ def export_docx():
     from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
     from docx.opc.constants import RELATIONSHIP_TYPE as RT
     d=Document()
-    s=d.sections[0];s.page_width=Inches(8.5);s.page_height=Inches(11)
+    s=d.sections[0];s.page_width=Inches(8.2677);s.page_height=Inches(11.6929)
     s.top_margin=s.bottom_margin=s.left_margin=s.right_margin=Inches(1)
     s.header_distance=s.footer_distance=Inches(.45)
     for name in ['Normal','Title','Subtitle','Heading 1','Heading 2','Heading 3','Caption','Header','Footer','List Bullet']:
@@ -92,7 +93,7 @@ def export_docx():
     d.styles['Caption'].font.size=Pt(10.5);d.styles['Caption'].font.italic=True
     d.styles['Caption'].paragraph_format.keep_with_next=False
     for border in d.styles['Title'].element.xpath('./w:pPr/w:pBdr/w:bottom'):border.set(qn('w:val'),'nil')
-    d.core_properties.title='КвестЛаб. Разработка программного продукта с помощью ИИ'
+    d.core_properties.title='КвестЛаб. Приложение: промпты и развёрнутые результаты'
     d.core_properties.subject='Учебный отчёт по промпт-инжинирингу'
     d.core_properties.author='Юлия Самойлова'
     header=s.header.paragraphs[0];header.text='КвестЛаб. Разработка программного продукта';header.style='Header'
@@ -141,26 +142,21 @@ def export_docx():
 
     d.add_paragraph('КвестЛаб. Приложение',style='Title')
     d.add_paragraph('Промпты и развёрнутые результаты этапов',style='Subtitle')
-    d.add_paragraph('Учебный отчёт по промпт-инжинирингу\nПодготовлено для Юлии Самойловой\n9 декабря 2026 года')
+    d.add_paragraph('Учебный отчёт по промпт-инжинирингу\nПодготовлено для Юлии Самойловой\n10 декабря 2026 года')
     d.add_paragraph('Создан конструктор сюжетных квестов с GigaChat: автор получает и уточняет черновик, проверяет задания и публикует; игрок проходит историю, собирает улики и читает развязку. Сервер проверяет ответы и сохраняет прогресс. Версия 1.1.')
-    add_table(['Результат','Состояние'],[
-      ['Интерфейс, API и SQLite','Реализованы, запущены и проверены.'],
-      ['Автоматические проверки','39 тестов прошли; новый сюжет пройден в браузере.'],
-      ['GigaChat','Интеграция реализована и mock-проверена; live-ответ ожидает ключ.'],
-      ['PostgreSQL','Подготовлен серверный профиль; полный API-прогон не выполнен.'],
-      ['Docker, HTTPS и CI','Файлы подготовлены. Целевой запуск и удалённый workflow не выполнены.'],
-      ['Промпты и результаты','30 рабочих промптов, результаты, уточнения и связанные проверки.']],[2.0,4.4])
     d.add_paragraph('Методика отчёта',style='Heading 2')
     d.add_paragraph('В отчёте приведены рабочие формулировки промптов для воспроизведения этапов и фактические уточнения из переписки; это не дословная стенограмма. Результаты описывают созданную версию и наблюдаемые проверки. Плановые часы, внешние проверки и неподтверждённые гипотезы выделены отдельно.')
     d.add_paragraph('Структура следует этапам жизненного цикла программного продукта и требованиям из предоставленной расшифровки: идея, требования, архитектура, планирование, разработка, тестирование, развёртывание, эксплуатация, документация и развитие.')
-    d.add_paragraph('Как читать отчёт',style='Heading 2')
-    d.add_paragraph('В каждом этапе сначала приведён промпт, затем результат и принятое решение. Исходный код и полные технические свидетельства находятся в приложенном архиве. Приложения отчёта содержат интерфейс и сценарий защиты.')
+    d.add_paragraph('Репозиторий проекта: '+ 'https://github.com/uliannnna/questlab')
+    d.add_paragraph('Успешный GitHub CI: '+ 'https://github.com/uliannnna/questlab/actions/runs/48561126982')
+    d.add_paragraph('Как читать приложение',style='Heading 2')
+    d.add_paragraph('В каждом этапе сначала приведён промпт, затем результат и принятое решение. Исходный код и технические свидетельства опубликованы в private-репозитории GitHub. Для 30 исторических этапов приведены воспроизводимые запросы и развёрнутые результаты; исходная дословная стенограмма ответов не предоставлена. Эти результаты не выдаются за полные оригинальные ответы моделей. Приложения отчёта содержат интерфейс и сценарий защиты.')
 
     for b in BLOCKS:
         kind=b[0]
         if kind=='h':
             para=d.add_paragraph(b[1],style='Heading 1')
-            if b[1].startswith(('1. ', 'Приложение А.')):para.paragraph_format.page_break_before=True
+            if b[1].startswith('Приложение А.'):para.paragraph_format.page_break_before=True
         elif kind=='sub':d.add_paragraph(b[1],style='Heading 2')
         elif kind=='p':
             para=d.add_paragraph(b[1])

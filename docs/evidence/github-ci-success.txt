@@ -1,0 +1,616 @@
+tests	Set up job	﻿2026-12-10T13:52:27.7096385Z Current runner version: '2.338.2'
+tests	Set up job	2026-12-10T13:52:27.7167115Z ##[group]Runner Image Provisioner
+tests	Set up job	2026-12-10T13:52:27.7168344Z Hosted Compute Agent
+tests	Set up job	2026-12-10T13:52:27.7169273Z Version: 20261111.635
+tests	Set up job	2026-12-10T13:52:27.7170401Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+tests	Set up job	2026-12-10T13:52:27.7171473Z Build Date: 2026-11-11T01:49:01Z
+tests	Set up job	2026-12-10T13:52:27.7172405Z Worker ID: {f099d651-c5e1-4046-8742-b275ac930eaa}
+tests	Set up job	2026-12-10T13:52:27.7173364Z Region: eastus3
+tests	Set up job	2026-12-10T13:52:27.7174125Z Cloud: Azure
+tests	Set up job	2026-12-10T13:52:27.7174874Z ##[endgroup]
+tests	Set up job	2026-12-10T13:52:27.7177352Z ##[group]Operating System
+tests	Set up job	2026-12-10T13:52:27.7178328Z Ubuntu
+tests	Set up job	2026-12-10T13:52:27.7179009Z 26.04.1
+tests	Set up job	2026-12-10T13:52:27.7179787Z LTS
+tests	Set up job	2026-12-10T13:52:27.7201010Z ##[endgroup]
+tests	Set up job	2026-12-10T13:52:27.7201821Z ##[group]Runner Image
+tests	Set up job	2026-12-10T13:52:27.7203353Z Image: ubuntu-26.04
+tests	Set up job	2026-12-10T13:52:27.7204185Z Version: 20261129.15.1
+tests	Set up job	2026-12-10T13:52:27.7205719Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+tests	Set up job	2026-12-10T13:52:27.7208147Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+tests	Set up job	2026-12-10T13:52:27.7209581Z ##[endgroup]
+tests	Set up job	2026-12-10T13:52:27.7211454Z ##[group]GITHUB_TOKEN Permissions
+tests	Set up job	2026-12-10T13:52:27.7214503Z Contents: read
+tests	Set up job	2026-12-10T13:52:27.7215356Z Metadata: read
+tests	Set up job	2026-12-10T13:52:27.7216222Z Packages: read
+tests	Set up job	2026-12-10T13:52:27.7217088Z ##[endgroup]
+tests	Set up job	2026-12-10T13:52:27.7240608Z Secret source: Actions
+tests	Set up job	2026-12-10T13:52:27.7242137Z Cache mode: write
+tests	Set up job	2026-12-10T13:52:27.7243526Z Prepare workflow directory
+tests	Set up job	2026-12-10T13:52:27.8227778Z Prepare all required actions
+tests	Set up job	2026-12-10T13:52:27.8326719Z Getting action download info
+tests	Set up job	2026-12-10T13:52:28.1715166Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+tests	Set up job	2026-12-10T13:52:28.2754734Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+tests	Set up job	2026-12-10T13:52:28.4905427Z Complete job name: tests
+tests	Initialize containers	﻿2026-12-10T13:52:28.5498043Z ##[group]Checking docker version
+tests	Initialize containers	2026-12-10T13:52:28.5514233Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+tests	Initialize containers	2026-12-10T13:52:28.6527044Z '1.54'
+tests	Initialize containers	2026-12-10T13:52:28.6549147Z Docker daemon API version: '1.54'
+tests	Initialize containers	2026-12-10T13:52:28.6550768Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+tests	Initialize containers	2026-12-10T13:52:28.6771097Z '1.54'
+tests	Initialize containers	2026-12-10T13:52:28.6777509Z Docker client API version: '1.54'
+tests	Initialize containers	2026-12-10T13:52:28.6782898Z ##[endgroup]
+tests	Initialize containers	2026-12-10T13:52:28.6785179Z ##[group]Clean up resources from previous jobs
+tests	Initialize containers	2026-12-10T13:52:28.6790822Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=edf206"
+tests	Initialize containers	2026-12-10T13:52:28.6994233Z ##[command]/usr/bin/docker network prune --force --filter "label=edf206"
+tests	Initialize containers	2026-12-10T13:52:28.7181553Z ##[endgroup]
+tests	Initialize containers	2026-12-10T13:52:28.7182618Z ##[group]Create local container network
+tests	Initialize containers	2026-12-10T13:52:28.7196829Z ##[command]/usr/bin/docker network create --label edf206 github_network_729521c9132d4fa28e56c1c01c56aa1f
+tests	Initialize containers	2026-12-10T13:52:28.8120841Z 2f1be451414327fd290a8552779218e1f2b5bb902641da5f3db8a3d9bd0958b3
+tests	Initialize containers	2026-12-10T13:52:28.8127090Z ##[endgroup]
+tests	Initialize containers	2026-12-10T13:52:28.8154913Z ##[group]Starting postgres service container
+tests	Initialize containers	2026-12-10T13:52:28.8178509Z ##[command]/usr/bin/docker pull postgres:17-alpine
+tests	Initialize containers	2026-12-10T13:52:29.2458753Z 17-alpine: Pulling from library/postgres
+tests	Initialize containers	2026-12-10T13:52:29.4228099Z 9e1bad0720cc: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4230960Z 24ffd0f373df: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4234643Z 916b0eb93fde: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4241796Z f2de117a268f: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4244210Z 91a38d14e48c: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4245819Z 3df561f1dda2: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4247542Z fe535386b763: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4249241Z 6ebf3eb55fed: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.4250896Z 171522d3f39a: Pulling fs layer
+tests	Initialize containers	2026-12-10T13:52:29.5766367Z 171522d3f39a: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.5769293Z 24ffd0f373df: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.5772727Z 6ebf3eb55fed: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.5774723Z 9e1bad0720cc: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.5776850Z f2de117a268f: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.5785581Z 3df561f1dda2: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.6379468Z 916b0eb93fde: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.6411834Z 91a38d14e48c: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.7377935Z 85e7aefb2297: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.7380559Z 51d2abc4df16: Download complete
+tests	Initialize containers	2026-12-10T13:52:29.7597483Z 916b0eb93fde: Pull complete
+tests	Initialize containers	2026-12-10T13:52:29.8641890Z f2de117a268f: Pull complete
+tests	Initialize containers	2026-12-10T13:52:29.8689189Z 91a38d14e48c: Pull complete
+tests	Initialize containers	2026-12-10T13:52:29.9433254Z 24ffd0f373df: Pull complete
+tests	Initialize containers	2026-12-10T13:52:31.6365560Z fe535386b763: Download complete
+tests	Initialize containers	2026-12-10T13:52:33.4425038Z fe535386b763: Pull complete
+tests	Initialize containers	2026-12-10T13:52:33.4942131Z 171522d3f39a: Pull complete
+tests	Initialize containers	2026-12-10T13:52:33.4949539Z 6ebf3eb55fed: Pull complete
+tests	Initialize containers	2026-12-10T13:52:33.4978156Z 9e1bad0720cc: Pull complete
+tests	Initialize containers	2026-12-10T13:52:33.4999798Z 3df561f1dda2: Pull complete
+tests	Initialize containers	2026-12-10T13:52:33.5002695Z Digest: sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+tests	Initialize containers	2026-12-10T13:52:33.5021923Z Status: Downloaded newer image for postgres:17-alpine
+tests	Initialize containers	2026-12-10T13:52:33.5026932Z docker.io/library/postgres:17-alpine
+tests	Initialize containers	2026-12-10T13:52:33.5149014Z ##[command]/usr/bin/docker create --name 7117299286ca45c78cf579f9a72ede6f_postgres17alpine_85d71c --label edf206 --network github_network_729521c9132d4fa28e56c1c01c56aa1f --network-alias postgres -p 5432:5432 --health-cmd "pg_isready -U questlab -d questlab_test" --health-interval 5s --health-timeout 5s --health-retries 10 -e "POSTGRES_USER=questlab" -e "POSTGRES_PASSWORD=ci_only_password" -e "POSTGRES_DB=questlab_test" -e GITHUB_ACTIONS=true -e CI=true postgres:17-alpine
+tests	Initialize containers	2026-12-10T13:52:38.1341808Z cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Initialize containers	2026-12-10T13:52:38.1364755Z ##[command]/usr/bin/docker start cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Initialize containers	2026-12-10T13:52:38.3437424Z cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Initialize containers	2026-12-10T13:52:38.3497746Z ##[command]/usr/bin/docker ps --all --filter id=cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+tests	Initialize containers	2026-12-10T13:52:38.3783717Z cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36 Up Less than a second (health: starting)
+tests	Initialize containers	2026-12-10T13:52:38.3818987Z ##[command]/usr/bin/docker port cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Initialize containers	2026-12-10T13:52:38.4021144Z 5432/tcp -> 0.0.0.0:5432
+tests	Initialize containers	2026-12-10T13:52:38.4033001Z 5432/tcp -> [::]:5432
+tests	Initialize containers	2026-12-10T13:52:38.4080198Z ##[endgroup]
+tests	Initialize containers	2026-12-10T13:52:38.4092374Z ##[group]Waiting for all services to be ready
+tests	Initialize containers	2026-12-10T13:52:38.4111741Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Initialize containers	2026-12-10T13:52:38.4313605Z starting
+tests	Initialize containers	2026-12-10T13:52:38.4353486Z postgres service is starting, waiting 2 seconds before checking again.
+tests	Initialize containers	2026-12-10T13:52:40.4360343Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Initialize containers	2026-12-10T13:52:40.4509040Z starting
+tests	Initialize containers	2026-12-10T13:52:40.4522190Z postgres service is starting, waiting 3 seconds before checking again.
+tests	Initialize containers	2026-12-10T13:52:44.0895983Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Initialize containers	2026-12-10T13:52:44.1085491Z healthy
+tests	Initialize containers	2026-12-10T13:52:44.1091373Z postgres service is healthy.
+tests	Initialize containers	2026-12-10T13:52:44.1092255Z ##[endgroup]
+tests	Run actions/checkout@v4	﻿2026-12-10T13:52:44.1392551Z ##[group]Run actions/checkout@v4
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1393091Z with:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1393549Z   repository: uliannnna/questlab
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1396215Z   token: ***
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1396540Z   ssh-strict: true
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1397095Z   ssh-user: git
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1397406Z   persist-credentials: true
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1397807Z   clean: true
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1398136Z   sparse-checkout-cone-mode: true
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1398499Z   fetch-depth: 1
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1398821Z   fetch-tags: false
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1399133Z   show-progress: true
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1399487Z   lfs: false
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1399782Z   submodules: false
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1400512Z   set-safe-directory: true
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1400945Z   allow-unsafe-pr-checkout: false
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.1401534Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4053639Z Syncing repository: uliannnna/questlab
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4056446Z ##[group]Getting Git version info
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4057265Z Working directory is '/home/runner/work/questlab/questlab'
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4058432Z [command]/usr/bin/git version
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4121095Z git version 2.56.1
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4163466Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4171095Z Temporarily overriding HOME='/home/runner/work/_temp/25c49323-8609-4c2e-97b2-95268bdeed8a' before making global git config changes
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4172641Z Adding repository directory to the temporary git global config as a safe directory
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4173976Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/questlab/questlab
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4280993Z Deleting the contents of '/home/runner/work/questlab/questlab'
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4293028Z ##[group]Initializing the repository
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4294027Z [command]/usr/bin/git init /home/runner/work/questlab/questlab
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4371987Z hint: Using 'master' as the name for the initial branch. This default branch name
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4380735Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4401915Z hint: to use in all of your new repositories, which will suppress this warning,
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4430450Z hint: call:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4431319Z hint:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4432382Z hint: 	git config --global init.defaultBranch <name>
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4433121Z hint:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4433914Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4434928Z hint: 'development'. The just-created branch can be renamed via this command:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4435746Z hint:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4436252Z hint: 	git branch -m <name>
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4436756Z hint:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4437537Z hint: Disable this message with "git config set advice.defaultBranchName false"
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4438631Z Initialized empty Git repository in /home/runner/work/questlab/questlab/.git/
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4447191Z [command]/usr/bin/git remote add origin https://github.com/uliannnna/questlab
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4487515Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4488407Z ##[group]Disabling automatic garbage collection
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4489535Z [command]/usr/bin/git config --local gc.auto 0
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4547183Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4548142Z ##[group]Setting up auth
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4563417Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.4589647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5211349Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5264012Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5540462Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5576784Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5800485Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5891871Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5901216Z ##[group]Fetching the repository
+tests	Run actions/checkout@v4	2026-12-10T13:52:44.5918935Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +bfad0d7670b6338259fa39443ff38323eddcd6f8:refs/remotes/origin/main
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0159443Z From https://github.com/uliannnna/questlab
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0161084Z  * [new ref]         bfad0d7670b6338259fa39443ff38323eddcd6f8 -> origin/main
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0164346Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0165254Z ##[group]Determining the checkout info
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0167403Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0174787Z [command]/usr/bin/git sparse-checkout disable
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0240315Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0295215Z ##[group]Checking out the ref
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0300869Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0575873Z Switched to a new branch 'main'
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0580614Z branch 'main' set up to track 'origin/main'.
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0587018Z ##[endgroup]
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0631633Z [command]/usr/bin/git log -1 --format=%H
+tests	Run actions/checkout@v4	2026-12-10T13:52:45.0660931Z bfad0d7670b6338259fa39443ff38323eddcd6f8
+tests	Run actions/setup-python@v5	﻿2026-12-10T13:52:45.0921100Z ##[group]Run actions/setup-python@v5
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0921521Z with:
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0921884Z   python-version: 3.12
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0922217Z   check-latest: false
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0924707Z   token: ***
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0924998Z   update-environment: true
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0925395Z   allow-prereleases: false
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0925722Z   freethreaded: false
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.0926081Z ##[endgroup]
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.2281286Z ##[group]Installed versions
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.2423897Z (node:2506) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.2425169Z Successfully set up CPython (3.12.16)
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.2426203Z (Use `node --trace-deprecation ...` to show where the warning was created)
+tests	Run actions/setup-python@v5	2026-12-10T13:52:45.2427493Z ##[endgroup]
+tests	Run python -m pip install -r requirements-dev.txt	﻿2026-12-10T13:52:45.2637847Z ##[group]Run python -m pip install -r requirements-dev.txt
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2638651Z ^[[36;1mpython -m pip install -r requirements-dev.txt^[[0m
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2688659Z shell: /usr/bin/bash -e {0}
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2689573Z env:
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2690420Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2691192Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2692043Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2692918Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2693595Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2694308Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:45.2694917Z ##[endgroup]
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.0964535Z Collecting fastapi==0.141.1 (from -r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.1213994Z   Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.1455491Z Collecting uvicorn==0.52.1 (from -r /home/runner/work/questlab/questlab/requirements.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.1501658Z   Downloading uvicorn-0.52.1-py3-none-any.whl.metadata (6.6 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4188400Z Collecting SQLAlchemy==2.0.59 (from -r /home/runner/work/questlab/questlab/requirements.txt (line 3))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4232951Z   Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4417194Z Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->-r /home/runner/work/questlab/questlab/requirements.txt (line 4))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4452033Z   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4603911Z Collecting httpx==0.28.1 (from httpx[socks]==0.28.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 5))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4639110Z   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4856261Z Collecting pytest==9.2.0 (from -r requirements-dev.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.4890075Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.5203851Z Collecting PyYAML==6.0.3 (from -r requirements-dev.txt (line 4))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.5237778Z   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.5441855Z Collecting starlette>=0.46.0 (from fastapi==0.141.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.5481080Z   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6283463Z Collecting pydantic>=2.9.0 (from fastapi==0.141.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6319966Z   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6570998Z Collecting typing-extensions>=4.8.0 (from fastapi==0.141.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6605861Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6704843Z Collecting typing-inspection>=0.4.2 (from fastapi==0.141.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6738993Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6837999Z Collecting annotated-doc>=0.0.2 (from fastapi==0.141.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.6872217Z   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.7023865Z Collecting click>=7.0 (from uvicorn==0.52.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.7057112Z   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.7166013Z Collecting h11>=0.8 (from uvicorn==0.52.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.7198937Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.8512878Z Collecting greenlet>=1 (from SQLAlchemy==2.0.59->-r /home/runner/work/questlab/questlab/requirements.txt (line 3))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.8549641Z   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.8740110Z Collecting anyio (from httpx==0.28.1->httpx[socks]==0.28.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 5))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.8773330Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.8958042Z Collecting certifi (from httpx==0.28.1->httpx[socks]==0.28.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 5))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.8992030Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9132969Z Collecting httpcore==1.* (from httpx==0.28.1->httpx[socks]==0.28.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 5))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9168091Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9305350Z Collecting idna (from httpx==0.28.1->httpx[socks]==0.28.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 5))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9337787Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9442856Z Collecting iniconfig>=2 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9475918Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9631139Z Collecting packaging>=24 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9665101Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9771496Z Collecting pluggy<2,>=1.6 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9804344Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9948847Z Collecting pygments>=2.15 (from pytest==9.2.0->-r requirements-dev.txt (line 2))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:46.9981324Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.0087229Z Collecting socksio==1.* (from httpx[socks]==0.28.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 5))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.0122439Z   Downloading socksio-1.0.0-py3-none-any.whl.metadata (6.1 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.1468143Z Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->-r /home/runner/work/questlab/questlab/requirements.txt (line 4))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.1493951Z   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.1636802Z Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.141.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.1669981Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.7348715Z Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.141.1->-r /home/runner/work/questlab/questlab/requirements.txt (line 1))
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.7384683Z   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.7537797Z Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.7614066Z Downloading uvicorn-0.52.1-py3-none-any.whl (79 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.7679242Z Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.8220721Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 69.1 MB/s  0:00:00
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.8265273Z Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.8341196Z Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.8402930Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.8508510Z Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.8634317Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 52.9 MB/s  0:00:00
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.8671034Z Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9143245Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 82.2 MB/s  0:00:00
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9181859Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9240293Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9294621Z Downloading socksio-1.0.0-py3-none-any.whl (12 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9347026Z Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9400910Z Downloading click-8.5.1-py3-none-any.whl (126 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9457246Z Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9556496Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 45.8 MB/s  0:00:00
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9589573Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9652506Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9729167Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9806269Z Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:47.9900354Z Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0202835Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 72.5 MB/s  0:00:00
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0236566Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0299507Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0478561Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 62.7 MB/s  0:00:00
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0512386Z Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0591012Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0655630Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0712774Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0771003Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.0831534Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:48.2369733Z Installing collected packages: typing-extensions, socksio, PyYAML, pygments, psycopg-binary, pluggy, packaging, iniconfig, idna, h11, greenlet, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, SQLAlchemy, pytest, pydantic-core, psycopg, httpcore, anyio, starlette, pydantic, httpx, fastapi
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:51.4060409Z
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:51.4083617Z Successfully installed PyYAML-6.0.3 SQLAlchemy-2.0.59 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.141.1 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 psycopg-3.3.10 psycopg-binary-3.3.10 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 socksio-1.0.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.52.1
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:51.4087052Z
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:51.4087908Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+tests	Run python -m pip install -r requirements-dev.txt	2026-12-10T13:52:51.4089233Z [notice] To update, run: pip install --upgrade pip
+tests	Run python -m pytest -q	﻿2026-12-10T13:52:51.5214087Z ##[group]Run python -m pytest -q
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5214552Z ^[[36;1mpython -m pytest -q^[[0m
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5236334Z shell: /usr/bin/bash -e {0}
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5236754Z env:
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5237123Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5237685Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5238229Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5238725Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5239198Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5239661Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Run python -m pytest -q	2026-12-10T13:52:51.5240404Z ##[endgroup]
+tests	Run python -m pytest -q	2026-12-10T13:53:01.7866162Z .......................................                                  [100%]
+tests	Run python -m pytest -q	2026-12-10T13:53:01.7891463Z =============================== warnings summary ===============================
+tests	Run python -m pytest -q	2026-12-10T13:53:01.7911529Z ../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1
+tests	Run python -m pytest -q	2026-12-10T13:53:01.7932266Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+tests	Run python -m pytest -q	2026-12-10T13:53:01.7934952Z     from starlette.testclient import TestClient as TestClient  # noqa
+tests	Run python -m pytest -q	2026-12-10T13:53:01.7970480Z
+tests	Run python -m pytest -q	2026-12-10T13:53:01.7997978Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+tests	Run python -m pytest -q	2026-12-10T13:53:01.8020731Z 39 passed, 1 warning in 9.55s
+tests	Run python -m pytest -q	﻿2026-12-10T13:53:02.1086779Z ##[group]Run python -m pytest -q
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1087254Z ^[[36;1mpython -m pytest -q^[[0m
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1109135Z shell: /usr/bin/bash -e {0}
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1109507Z env:
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1110046Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1110748Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1111322Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1111805Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1112256Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1112705Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1113851Z   TEST_DATABASE_URL: ***localhost:5432/questlab_test
+tests	Run python -m pytest -q	2026-12-10T13:53:02.1114411Z ##[endgroup]
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7257786Z .......................................                                  [100%]
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7259286Z =============================== warnings summary ===============================
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7261851Z ../../../../../opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7264891Z   /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7267415Z     from starlette.testclient import TestClient as TestClient  # noqa
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7268265Z
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7268906Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+tests	Run python -m pytest -q	2026-12-10T13:53:16.7270072Z 39 passed, 1 warning in 14.14s
+tests	Run node --check app/static/app.js	﻿2026-12-10T13:53:17.3066719Z ##[group]Run node --check app/static/app.js
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3067411Z ^[[36;1mnode --check app/static/app.js^[[0m
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3097761Z shell: /usr/bin/bash -e {0}
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3098282Z env:
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3098918Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3099673Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3100710Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3101469Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3102199Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3102960Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Run node --check app/static/app.js	2026-12-10T13:53:17.3103558Z ##[endgroup]
+tests	Run docker build -t questlab:test .	﻿2026-12-10T13:53:17.4659146Z ##[group]Run docker build -t questlab:test .
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4660035Z ^[[36;1mdocker build -t questlab:test .^[[0m
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4690240Z shell: /usr/bin/bash -e {0}
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4690790Z env:
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4691374Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4692194Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4692986Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4693736Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4694417Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4695113Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:17.4695791Z ##[endgroup]
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0230451Z #0 building with "default" instance using docker driver
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0231349Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0233037Z #1 [internal] load build definition from Dockerfile
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0233784Z #1 transferring dockerfile: 608B done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0234535Z #1 DONE 0.0s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0234794Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0235150Z #2 [auth] library/python:pull token for registry-1.docker.io
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0235792Z #2 DONE 0.0s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0236023Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.0236375Z #3 [internal] load metadata for docker.io/library/python:3.12-slim
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.2609105Z #3 DONE 0.5s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3656029Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3656752Z #4 [internal] load .dockerignore
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3658900Z #4 transferring context: 132B done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3659514Z #4 DONE 0.0s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3660079Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3660756Z #5 [internal] load build context
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3661471Z #5 transferring context: 274.45kB done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3662251Z #5 DONE 0.0s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3662796Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3663675Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3665837Z #6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.3666980Z #6 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.0s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.4913322Z #6 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 0.1s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.4916097Z #6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.2s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.6414340Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 12.58MB / 29.84MB 0.2s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.7903812Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.3s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:18.9419180Z #6 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 0.6s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.0988568Z #6 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.6s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.0991532Z #6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.5574355Z #6 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.6s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.5576451Z #6 DONE 1.3s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.7823274Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.7825731Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.7826976Z #6 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.1s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.7827708Z #6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.9256651Z #6 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 0.3s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:19.9258495Z #6 DONE 1.6s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:20.0840731Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:20.0842555Z #6 [1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:20.0844133Z #6 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:20.0844927Z #6 DONE 1.6s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:20.0850595Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:20.0851593Z #7 [2/5] WORKDIR /app
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:21.8200172Z #7 DONE 1.9s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:21.9968080Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:21.9969289Z #8 [3/5] COPY requirements.txt .
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:21.9970398Z #8 DONE 0.0s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:21.9970807Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:21.9973235Z #9 [4/5] RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home --uid 10001 questlab
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.1581217Z #9 1.311 Collecting fastapi==0.141.1 (from -r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.3631074Z #9 1.335   Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.3632697Z #9 1.361 Collecting uvicorn==0.52.1 (from -r requirements.txt (line 2))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.3633928Z #9 1.366   Downloading uvicorn-0.52.1-py3-none-any.whl.metadata (6.6 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.4620994Z #9 1.615 Collecting SQLAlchemy==2.0.59 (from -r requirements.txt (line 3))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6102725Z #9 1.619   Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6105000Z #9 1.639 Collecting psycopg==3.3.10 (from psycopg[binary]==3.3.10->-r requirements.txt (line 4))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6106275Z #9 1.642   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6107340Z #9 1.657 Collecting httpx==0.28.1 (from httpx[socks]==0.28.1->-r requirements.txt (line 5))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6108409Z #9 1.660   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6109373Z #9 1.683 Collecting starlette>=0.46.0 (from fastapi==0.141.1->-r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6110552Z #9 1.686   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.6111444Z #9 1.764 Collecting pydantic>=2.9.0 (from fastapi==0.141.1->-r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7832469Z #9 1.767   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7835159Z #9 1.790 Collecting typing-extensions>=4.8.0 (from fastapi==0.141.1->-r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7837252Z #9 1.792   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7838680Z #9 1.799 Collecting typing-inspection>=0.4.2 (from fastapi==0.141.1->-r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7839469Z #9 1.802   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7840902Z #9 1.808 Collecting annotated-doc>=0.0.2 (from fastapi==0.141.1->-r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7841903Z #9 1.810   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7842695Z #9 1.824 Collecting click>=7.0 (from uvicorn==0.52.1->-r requirements.txt (line 2))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7843284Z #9 1.827   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7843863Z #9 1.835 Collecting h11>=0.8 (from uvicorn==0.52.1->-r requirements.txt (line 2))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7844397Z #9 1.838   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:23.7844964Z #9 1.937 Collecting greenlet>=1 (from SQLAlchemy==2.0.59->-r requirements.txt (line 3))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0122549Z #9 1.940   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0124280Z #9 1.957 Collecting anyio (from httpx==0.28.1->httpx[socks]==0.28.1->-r requirements.txt (line 5))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0125867Z #9 1.960   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0127305Z #9 1.973 Collecting certifi (from httpx==0.28.1->httpx[socks]==0.28.1->-r requirements.txt (line 5))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0128597Z #9 1.976   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0130073Z #9 1.988 Collecting httpcore==1.* (from httpx==0.28.1->httpx[socks]==0.28.1->-r requirements.txt (line 5))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0131891Z #9 1.991   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0133047Z #9 2.001 Collecting idna (from httpx==0.28.1->httpx[socks]==0.28.1->-r requirements.txt (line 5))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0134158Z #9 2.004   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0135199Z #9 2.012 Collecting socksio==1.* (from httpx[socks]==0.28.1->-r requirements.txt (line 5))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0136300Z #9 2.015   Downloading socksio-1.0.0-py3-none-any.whl.metadata (6.1 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.0207046Z #9 2.174 Collecting psycopg-binary==3.3.10 (from psycopg[binary]==3.3.10->-r requirements.txt (line 4))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.1884818Z #9 2.178   Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.1887042Z #9 2.189 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.1888871Z #9 2.192   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.5613141Z #9 2.715 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements.txt (line 1))
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6619711Z #9 2.718   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6621560Z #9 2.745 Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6622424Z #9 2.749 Downloading uvicorn-0.52.1-py3-none-any.whl (79 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6623612Z #9 2.753 Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6625262Z #9 2.785    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 124.1 MB/s eta 0:00:00
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6626158Z #9 2.788 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6626988Z #9 2.792 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6627766Z #9 2.794 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6628733Z #9 2.798 Downloading psycopg_binary-3.3.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.6630427Z #9 2.815    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 270.4 MB/s eta 0:00:00
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7783604Z #9 2.819 Downloading socksio-1.0.0-py3-none-any.whl (12 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7784918Z #9 2.822 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7785649Z #9 2.826 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7786685Z #9 2.829 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7788151Z #9 2.834    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 189.9 MB/s eta 0:00:00
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7788799Z #9 2.837 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7789620Z #9 2.840 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7791069Z #9 2.845 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7792000Z #9 2.852    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 387.4 MB/s eta 0:00:00
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7792895Z #9 2.855 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7793808Z #9 2.858 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7794692Z #9 2.861 Downloading idna-3.21-py3-none-any.whl (69 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7795501Z #9 2.864 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7796368Z #9 2.867 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7797307Z #9 2.870 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7798178Z #9 2.873 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:24.7800270Z #9 2.931 Installing collected packages: typing-extensions, socksio, psycopg-binary, idna, h11, greenlet, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, SQLAlchemy, pydantic-core, psycopg, httpcore, anyio, starlette, pydantic, httpx, fastapi
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:26.9550491Z #9 5.108 Successfully installed SQLAlchemy-2.0.59 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 fastapi-0.141.1 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.21 psycopg-3.3.10 psycopg-binary-3.3.10 pydantic-2.14.4 pydantic-core-2.50.5 socksio-1.0.0 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.52.1
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:27.1600029Z #9 5.109 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:27.1601875Z #9 5.163
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:27.1602298Z #9 5.163 [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:27.1602849Z #9 5.163 [notice] To update, run: pip install --upgrade pip
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:27.9038761Z #9 DONE 6.1s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:28.1041015Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:28.1042267Z #10 [5/5] COPY --chown=questlab:questlab app ./app
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:28.1043440Z #10 DONE 0.0s
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:28.1043855Z
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:28.1044501Z #11 exporting to image
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:28.1045199Z #11 exporting layers
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.1683808Z #11 exporting layers 2.2s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.3484865Z #11 exporting manifest sha256:4fe93d60d77921b8ab07a7977638bd24e103ad379e2272b80d359ab0ecb11a41 done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.3488482Z #11 exporting config sha256:6ddf4cfa5eec57b655318be0e67189a4fac0ce68a74cc665dd2216dadc60dca9 done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.3490548Z #11 exporting attestation manifest sha256:644fe3f169ee654dbc319118c6e628fba18e439c6e6a12382f8367be19509b10 done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.3492662Z #11 exporting manifest list sha256:b7d96b19ededdb8ae41f2d86c2826737b081f7abf0164b4c33a793b8100b6730 done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.3494030Z #11 naming to docker.io/library/questlab:test done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.3495337Z #11 unpacking to docker.io/library/questlab:test
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.6524628Z #11 unpacking to docker.io/library/questlab:test 0.5s done
+tests	Run docker build -t questlab:test .	2026-12-10T13:53:30.7173054Z #11 DONE 2.7s
+tests	Container smoke test	﻿2026-12-10T13:53:30.7289235Z ##[group]Run docker run -d --name questlab-test -p 8000:8000 -e DATABASE_URL=sqlite:////tmp/questlab.db questlab:test
+tests	Container smoke test	2026-12-10T13:53:30.7291042Z ^[[36;1mdocker run -d --name questlab-test -p 8000:8000 -e DATABASE_URL=sqlite:////tmp/questlab.db questlab:test^[[0m
+tests	Container smoke test	2026-12-10T13:53:30.7292000Z ^[[36;1mfor attempt in 1 2 3 4 5 6 7 8 9 10; do^[[0m
+tests	Container smoke test	2026-12-10T13:53:30.7292769Z ^[[36;1m  if curl --fail http://localhost:8000/api/health; then exit 0; fi^[[0m
+tests	Container smoke test	2026-12-10T13:53:30.7293471Z ^[[36;1m  sleep 2^[[0m
+tests	Container smoke test	2026-12-10T13:53:30.7293919Z ^[[36;1mdone^[[0m
+tests	Container smoke test	2026-12-10T13:53:30.7294369Z ^[[36;1mdocker logs questlab-test^[[0m
+tests	Container smoke test	2026-12-10T13:53:30.7294973Z ^[[36;1mexit 1^[[0m
+tests	Container smoke test	2026-12-10T13:53:30.7325105Z shell: /usr/bin/bash -e {0}
+tests	Container smoke test	2026-12-10T13:53:30.7325635Z env:
+tests	Container smoke test	2026-12-10T13:53:30.7326148Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Container smoke test	2026-12-10T13:53:30.7327168Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+tests	Container smoke test	2026-12-10T13:53:30.7327925Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Container smoke test	2026-12-10T13:53:30.7328812Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Container smoke test	2026-12-10T13:53:30.7329516Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+tests	Container smoke test	2026-12-10T13:53:30.7330414Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+tests	Container smoke test	2026-12-10T13:53:30.7331067Z ##[endgroup]
+tests	Container smoke test	2026-12-10T13:53:31.5706378Z fc407351f744b8e03968d1a25f6280ebdd7d9d9ad5dfb273b46819613d065b1e
+tests	Container smoke test	2026-12-10T13:53:31.7269653Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+tests	Container smoke test	2026-12-10T13:53:31.7274732Z                                  Dload  Upload  Total   Spent   Left   Speed
+tests	Container smoke test	2026-12-10T13:53:31.7275322Z
+tests	Container smoke test	2026-12-10T13:53:31.7280795Z   0      0   0      0   0      0      0      0                              0
+tests	Container smoke test	2026-12-10T13:53:31.7281939Z curl: (56) Recv failure: Connection reset by peer
+tests	Container smoke test	2026-12-10T13:53:33.7412064Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+tests	Container smoke test	2026-12-10T13:53:33.7416088Z                                  Dload  Upload  Total   Spent   Left   Speed
+tests	Container smoke test	2026-12-10T13:53:33.7416839Z
+tests	Container smoke test	2026-12-10T13:53:33.7561487Z   0      0   0      0   0      0      0      0                              0
+tests	Container smoke test	2026-12-10T13:53:33.7564310Z 100     53 100     53   0      0   3313      0                              0
+tests	Container smoke test	2026-12-10T13:53:33.7565202Z 100     53 100     53   0      0   3305      0                              0
+tests	Container smoke test	2026-12-10T13:53:33.7566154Z 100     53 100     53   0      0   3298      0                              0
+tests	Container smoke test	2026-12-10T13:53:33.7573371Z {"status":"ok","version":"1.1.0","database":"sqlite"}
+tests	Post Run actions/setup-python@v5	﻿2026-12-10T13:53:33.7663592Z Post job cleanup.
+tests	Post Run actions/setup-python@v5	2026-12-10T13:53:33.8897685Z (node:3655) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+tests	Post Run actions/setup-python@v5	2026-12-10T13:53:33.8899328Z (Use `node --trace-deprecation ...` to show where the warning was created)
+tests	Post Run actions/checkout@v4	﻿2026-12-10T13:53:33.9124734Z Post job cleanup.
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.0325065Z [command]/usr/bin/git version
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.0331098Z git version 2.56.1
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.0581389Z Temporarily overriding HOME='/home/runner/work/_temp/9e4a9ae4-7cf3-436c-8698-3b74d8978c1f' before making global git config changes
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.0611565Z Adding repository directory to the temporary git global config as a safe directory
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.0631079Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/questlab/questlab
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.0710957Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.0779420Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.1262215Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.1300853Z http.https://github.com/.extraheader
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.1397145Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.1466652Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.2040857Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tests	Post Run actions/checkout@v4	2026-12-10T13:53:34.2087257Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tests	Stop containers	﻿2026-12-10T13:53:34.2699319Z Print service container logs: 7117299286ca45c78cf579f9a72ede6f_postgres17alpine_85d71c
+tests	Stop containers	2026-12-10T13:53:34.2706440Z ##[command]/usr/bin/docker logs --details cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Stop containers	2026-12-10T13:53:34.2872037Z  The files belonging to this database system will be owned by user "postgres".
+tests	Stop containers	2026-12-10T13:53:34.2874577Z  sh: line 0: locale: not found
+tests	Stop containers	2026-12-10T13:53:34.2875203Z  This user must also own the server process.
+tests	Stop containers	2026-12-10T13:53:34.2875962Z
+tests	Stop containers	2026-12-10T13:53:34.2876727Z  The database cluster will be initialized with locale "en_US.utf8".
+tests	Stop containers	2026-12-10T13:53:34.2877697Z  The default database encoding has accordingly been set to "UTF8".
+tests	Stop containers	2026-12-10T13:53:34.2878680Z  The default text search configuration will be set to "english".
+tests	Stop containers	2026-12-10T13:53:34.2879784Z
+tests	Stop containers	2026-12-10T13:53:34.2880452Z  Data page checksums are disabled.
+tests	Stop containers	2026-12-10T13:53:34.2881013Z
+tests	Stop containers	2026-12-10T13:53:34.2881640Z  fixing permissions on existing directory /var/lib/postgresql/data ... ok
+tests	Stop containers	2026-12-10T13:53:34.2882714Z  creating subdirectories ... ok
+tests	Stop containers	2026-12-10T13:53:34.2883353Z  selecting dynamic shared memory implementation ... posix
+tests	Stop containers	2026-12-10T13:53:34.2884061Z  selecting default "max_connections" ... 100
+tests	Stop containers	2026-12-10T13:53:34.2884686Z  selecting default "shared_buffers" ... 128MB
+tests	Stop containers	2026-12-10T13:53:34.2885342Z  selecting default time zone ... UTC
+tests	Stop containers	2026-12-10T13:53:34.2886224Z  2026-12-10 13:52:38.732 UTC [34] WARNING:  no usable system locales were found
+tests	Stop containers	2026-12-10T13:53:34.2887995Z  creating configuration files ... ok
+tests	Stop containers	2026-12-10T13:53:34.2888620Z  initdb: warning: enabling "trust" authentication for local connections
+tests	Stop containers	2026-12-10T13:53:34.2889356Z  running bootstrap script ... ok
+tests	Stop containers	2026-12-10T13:53:34.2890038Z  performing post-bootstrap initialization ... ok
+tests	Stop containers	2026-12-10T13:53:34.2890649Z  syncing data to disk ... ok
+tests	Stop containers	2026-12-10T13:53:34.2891089Z
+tests	Stop containers	2026-12-10T13:53:34.2891392Z
+tests	Stop containers	2026-12-10T13:53:34.2891735Z  Success. You can now start the database server using:
+tests	Stop containers	2026-12-10T13:53:34.2892146Z
+tests	Stop containers	2026-12-10T13:53:34.2892560Z      pg_ctl -D /var/lib/postgresql/data -l logfile start
+tests	Stop containers	2026-12-10T13:53:34.2892938Z
+tests	Stop containers	2026-12-10T13:53:34.2893550Z  waiting for server to start....2026-12-10 13:52:39.831 UTC [40] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+tests	Stop containers	2026-12-10T13:53:34.2894383Z  2026-12-10 13:52:39.832 UTC [40] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+tests	Stop containers	2026-12-10T13:53:34.2895008Z  2026-12-10 13:52:39.835 UTC [43] LOG:  database system was shut down at 2026-12-10 13:52:39 UTC
+tests	Stop containers	2026-12-10T13:53:34.2895635Z  2026-12-10 13:52:39.839 UTC [40] LOG:  database system is ready to accept connections
+tests	Stop containers	2026-12-10T13:53:34.2896085Z   done
+tests	Stop containers	2026-12-10T13:53:34.2896381Z  server started
+tests	Stop containers	2026-12-10T13:53:34.2896696Z  CREATE DATABASE
+tests	Stop containers	2026-12-10T13:53:34.2897017Z
+tests	Stop containers	2026-12-10T13:53:34.2897307Z
+tests	Stop containers	2026-12-10T13:53:34.2897743Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+tests	Stop containers	2026-12-10T13:53:34.2898215Z
+tests	Stop containers	2026-12-10T13:53:34.2898595Z  2026-12-10 13:52:39.992 UTC [40] LOG:  received fast shutdown request
+tests	Stop containers	2026-12-10T13:53:34.2899170Z  waiting for server to shut down....2026-12-10 13:52:39.993 UTC [40] LOG:  aborting any active transactions
+tests	Stop containers	2026-12-10T13:53:34.2900090Z  2026-12-10 13:52:39.998 UTC [40] LOG:  background worker "logical replication launcher" (PID 46) exited with exit code 1
+tests	Stop containers	2026-12-10T13:53:34.2900913Z  2026-12-10 13:52:39.998 UTC [41] LOG:  shutting down
+tests	Stop containers	2026-12-10T13:53:34.2901384Z  2026-12-10 13:52:39.998 UTC [41] LOG:  checkpoint starting: shutdown immediate
+tests	Stop containers	2026-12-10T13:53:34.2902520Z  2026-12-10 13:52:40.171 UTC [41] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.148 s, sync=0.024 s, total=0.174 s; sync files=301, longest=0.015 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C28, redo lsn=0/1942C28
+tests	Stop containers	2026-12-10T13:53:34.2903582Z  2026-12-10 13:52:40.177 UTC [40] LOG:  database system is shut down
+tests	Stop containers	2026-12-10T13:53:34.2904031Z   done
+tests	Stop containers	2026-12-10T13:53:34.2904496Z  server stopped
+tests	Stop containers	2026-12-10T13:53:34.2904808Z
+tests	Stop containers	2026-12-10T13:53:34.2905178Z  PostgreSQL init process complete; ready for start up.
+tests	Stop containers	2026-12-10T13:53:34.2905563Z
+tests	Stop containers	2026-12-10T13:53:34.2906192Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+tests	Stop containers	2026-12-10T13:53:34.2907048Z  2026-12-10 13:52:40.215 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+tests	Stop containers	2026-12-10T13:53:34.2907756Z  2026-12-10 13:52:40.215 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+tests	Stop containers	2026-12-10T13:53:34.2908300Z  2026-12-10 13:52:40.215 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+tests	Stop containers	2026-12-10T13:53:34.2908880Z  2026-12-10 13:52:40.216 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+tests	Stop containers	2026-12-10T13:53:34.2909503Z  2026-12-10 13:52:40.220 UTC [56] LOG:  database system was shut down at 2026-12-10 13:52:40 UTC
+tests	Stop containers	2026-12-10T13:53:34.2910290Z  2026-12-10 13:52:40.225 UTC [1] LOG:  database system is ready to accept connections
+tests	Stop containers	2026-12-10T13:53:34.2910944Z  2026-12-10 13:53:11.591 UTC [127] ERROR:  duplicate key value violates unique constraint "users_email_key"
+tests	Stop containers	2026-12-10T13:53:34.2911579Z  2026-12-10 13:53:11.591 UTC [127] DETAIL:  Key (email)=(author@test.local) already exists.
+tests	Stop containers	2026-12-10T13:53:34.2912422Z  2026-12-10 13:53:11.591 UTC [127] STATEMENT:  INSERT INTO users (email, name, password_hash, created_at) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::INTEGER) RETURNING users.id
+tests	Stop containers	2026-12-10T13:53:34.2918342Z Stop and remove container: 7117299286ca45c78cf579f9a72ede6f_postgres17alpine_85d71c
+tests	Stop containers	2026-12-10T13:53:34.2923229Z ##[command]/usr/bin/docker rm --force cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Stop containers	2026-12-10T13:53:34.4300585Z cf570b6dcf90fcfba791edc1e6658708104ffd7f129663e842115dc669aeef36
+tests	Stop containers	2026-12-10T13:53:34.4324098Z Remove container network: github_network_729521c9132d4fa28e56c1c01c56aa1f
+tests	Stop containers	2026-12-10T13:53:34.4327912Z ##[command]/usr/bin/docker network rm github_network_729521c9132d4fa28e56c1c01c56aa1f
+tests	Stop containers	2026-12-10T13:53:34.4869627Z github_network_729521c9132d4fa28e56c1c01c56aa1f
+tests	Complete job	﻿2026-12-10T13:53:34.4947684Z Cleaning up orphan processes
+tests	Complete job	2026-12-10T13:53:34.5312737Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
