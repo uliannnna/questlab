@@ -1,0 +1,9 @@
+erDiagram
+  USERS ||--o{ SESSIONS : owns
+  USERS ||--o{ QUESTS : authors
+  USERS ||--o{ RUNS : plays
+  QUESTS ||--|{ STEPS : contains
+  QUESTS ||--o{ RUNS : has
+  RUNS ||--o{ ATTEMPTS : records
+  STEPS ||--o{ ATTEMPTS : receives
+  USERS ||--o{ AI_GENERATIONS : requests

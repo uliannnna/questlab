@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-09",
+  "environment": "FastAPI TestClient in-process; SQLite; 3 quests; sequential, not a network/load test",
+  "requests": 30,
+  "median_ms": 3.47,
+  "max_ms": 5.83
+}

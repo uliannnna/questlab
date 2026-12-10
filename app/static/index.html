@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="КвестЛаб — создавайте квесты, открывайте новые истории и проходите задания вместе.">
+  <meta name="theme-color" content="#17182d">
+  <title>КвестЛаб — мастерская приключений</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/story-art.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <aside class="sidebar">
+    <a class="brand" href="#catalog" aria-label="КвестЛаб — главная"><span class="brand-symbol">к<span>л</span></span><span>квестлаб<small>мастерская приключений</small></span></a>
+    <div class="nav-label">ВАША ТЕРРИТОРИЯ</div>
+    <nav aria-label="Основное меню">
+      <a href="#catalog" data-nav="catalog"><span class="nav-icon">◈</span> Исследовать <span class="nav-count" id="catalog-count">0</span></a>
+      <a href="#runs" data-nav="runs"><span class="nav-icon">◎</span> Мои прохождения</a>
+      <a href="#author" data-nav="author"><span class="nav-icon">▦</span> Моя мастерская</a>
+      <a href="#ai" data-nav="ai"><span class="nav-icon">✧</span> ИИ-соавтор</a>
+    </nav>
+    <div class="sidebar-note"><span class="note-orbit">✳</span><strong>Истории начинаются<br>с хорошего вопроса.</strong><p>Соберите свою —<br>задание за заданием.</p><a href="#new" class="side-create">Создать квест <span>＋</span></a></div>
+    <div class="sidebar-bottom"><span class="mini-mark">✦</span> Сделано для любопытных<small>КвестЛаб · версия 1.1</small></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb" id="breadcrumb">КвестЛаб <span>/</span> Исследовать</div><div id="account"></div></header>
+    <main id="main" tabindex="-1"><div class="loading">Открываем мастерскую…</div></main>
+    <footer class="footer"><span>КвестЛаб — от первой загадки до последней разгадки.</span><span>Придумай. Собери. Поделись.</span></footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

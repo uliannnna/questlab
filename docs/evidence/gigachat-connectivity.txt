@@ -1,0 +1,5 @@
+QuestLab 1.1, 2026-12-09
+No Authorization Key supplied.
+Unauthenticated connection probe to GigaChat: HTTP 503.
+No live generation, provider usage or key validity confirmed.
+HTTP MockTransport integration tests are recorded in pytest-v1.1.xml.

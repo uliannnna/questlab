@@ -1,0 +1,143 @@
+app-1  | INFO:     Waiting for application startup.
+db-1   | The files belonging to this database system will be owned by user "postgres".
+db-1   | This user must also own the server process.
+db-1   |
+app-1  | INFO:     Application startup complete.
+db-1   | The database cluster will be initialized with locale "en_US.utf8".
+db-1   | The default database encoding has accordingly been set to "UTF8".
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1  | INFO:     127.0.0.1:49648 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | The default text search configuration will be set to "english".
+app-1  | INFO:     127.0.0.1:55924 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+app-1  | INFO:     172.20.0.1:42434 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | Data page checksums are disabled.
+app-1  | INFO:     127.0.0.1:34940 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:55968 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+app-1  | INFO:     127.0.0.1:56646 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:51000 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+app-1  | INFO:     127.0.0.1:39570 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:46842 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:40196 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:43974 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | creating subdirectories ... ok
+db-1   | selecting dynamic shared memory implementation ... posix
+db-1   | selecting default "max_connections" ... 100
+app-1  | INFO:     127.0.0.1:59762 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | selecting default "shared_buffers" ... 128MB
+db-1   | selecting default time zone ... UTC
+app-1  | INFO:     127.0.0.1:57346 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | creating configuration files ... ok
+db-1   | running bootstrap script ... ok
+app-1  | INFO:     127.0.0.1:53026 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:46712 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:46872 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | sh: line 0: locale: not found
+app-1  | INFO:     127.0.0.1:35844 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | 2026-12-09 19:51:38.024 UTC [36] WARNING:  no usable system locales were found
+app-1  | INFO:     127.0.0.1:41300 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:57186 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | performing post-bootstrap initialization ... ok
+app-1  | INFO:     127.0.0.1:50206 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | initdb: warning: enabling "trust" authentication for local connections
+app-1  | INFO:     127.0.0.1:44598 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1   | syncing data to disk ... ok
+db-1   |
+db-1   |
+db-1   | Success. You can now start the database server using:
+app-1  | INFO:     127.0.0.1:55462 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:42176 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+app-1  | INFO:     127.0.0.1:48260 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:34684 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:45306 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:56360 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:48370 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:40414 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:32840 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:53412 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:56898 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:46856 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:37538 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:57678 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:42500 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:44970 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:35430 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:35482 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+app-1  | INFO:     127.0.0.1:41504 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+app-1  | INFO:     127.0.0.1:52150 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:56938 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:40986 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | waiting for server to start....2026-12-09 19:51:39.100 UTC [42] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+app-1  | INFO:     127.0.0.1:56502 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | 2026-12-09 19:51:39.105 UTC [42] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-09 19:51:39.116 UTC [45] LOG:  database system was shut down at 2026-12-09 19:51:38 UTC
+db-1   | 2026-12-09 19:51:39.123 UTC [42] LOG:  database system is ready to accept connections
+app-1  | INFO:     127.0.0.1:52864 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:38448 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:32836 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:38132 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:59510 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |  done
+app-1  | INFO:     127.0.0.1:38944 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | server started
+app-1  | INFO:     127.0.0.1:36742 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | CREATE DATABASE
+app-1  | INFO:     127.0.0.1:43642 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+db-1   |
+db-1   | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+app-1  | INFO:     127.0.0.1:38186 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:50206 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:46910 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+app-1  | INFO:     127.0.0.1:35558 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:60788 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33772 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:50370 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:39286 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:54512 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:54460 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | waiting for server to shut down....2026-12-09 19:51:39.256 UTC [42] LOG:  received fast shutdown request
+db-1   | 2026-12-09 19:51:39.261 UTC [42] LOG:  aborting any active transactions
+db-1   | 2026-12-09 19:51:39.263 UTC [42] LOG:  background worker "logical replication launcher" (PID 48) exited with exit code 1
+db-1   | 2026-12-09 19:51:39.264 UTC [43] LOG:  shutting down
+db-1   | 2026-12-09 19:51:39.267 UTC [43] LOG:  checkpoint starting: shutdown immediate
+db-1   | 2026-12-09 19:51:39.537 UTC [43] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.019 s, sync=0.235 s, total=0.274 s; sync files=301, longest=0.005 s, average=0.001 s; distance=4339 kB, estimate=4339 kB; lsn=0/1942C28, redo lsn=0/1942C28
+db-1   | 2026-12-09 19:51:39.542 UTC [42] LOG:  database system is shut down
+db-1   |  done
+db-1   | server stopped
+app-1  | INFO:     127.0.0.1:60856 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:46780 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+app-1  | INFO:     127.0.0.1:33198 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | PostgreSQL init process complete; ready for start up.
+app-1  | INFO:     127.0.0.1:45790 - "GET /api/health HTTP/1.1" 200 OK
+db-1   |
+app-1  | INFO:     127.0.0.1:54898 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | 2026-12-09 19:51:39.581 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1   | 2026-12-09 19:51:39.581 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-09 19:51:39.581 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+app-1  | INFO:     127.0.0.1:51444 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:33872 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:40246 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | 2026-12-09 19:51:39.589 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-09 19:51:39.604 UTC [58] LOG:  database system was shut down at 2026-12-09 19:51:39 UTC
+db-1   | 2026-12-09 19:51:39.615 UTC [1] LOG:  database system is ready to accept connections
+db-1   | 2026-12-09 19:54:05.198 UTC [304] ERROR:  duplicate key value violates unique constraint "users_email_key"
+app-1  | INFO:     127.0.0.1:41122 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | 2026-12-09 19:54:05.198 UTC [304] DETAIL:  Key (email)=(author@test.local) already exists.
+app-1  | INFO:     127.0.0.1:47526 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:55384 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:48422 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:55002 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:38534 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     127.0.0.1:37166 - "GET /api/health HTTP/1.1" 200 OK
+db-1   | 2026-12-09 19:54:05.198 UTC [304] STATEMENT:  INSERT INTO users (email, name, password_hash, created_at) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::INTEGER) RETURNING users.id
+db-1   | 2026-12-09 19:56:39.113 UTC [56] LOG:  checkpoint starting: time
+db-1   | 2026-12-09 19:59:10.544 UTC [56] LOG:  checkpoint complete: wrote 1489 buffers (9.1%); 0 WAL file(s) added, 0 removed, 1 recycled; write=149.605 s, sync=1.764 s, total=151.437 s; sync files=1688, longest=0.094 s, average=0.002 s; distance=14075 kB, estimate=14075 kB; lsn=0/2701AA0, redo lsn=0/2701A10

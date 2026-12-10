@@ -1,0 +1,2 @@
+YAML parsing and key configuration assertions: PASS
+Docker Engine and Compose runtime: not available; build and startup not executed.

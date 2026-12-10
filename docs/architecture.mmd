@@ -1,0 +1,7 @@
+flowchart TD
+  Browser["Браузер HTML/CSS/JS"] --> Proxy["Caddy HTTPS: серверный профиль"]
+  Proxy --> API["FastAPI: права и игровые правила"]
+  API --> DB["PostgreSQL сервер / SQLite локально"]
+  API --> LLM["GigaChatClient: OAuth и TLS"]
+  LLM --> Giga["GigaChat API"]
+  API --> RAM["RAM одной сессии: ключ и лимиты"]

@@ -1,0 +1,57 @@
+{
+  "request": {
+    "path": "/api/runs/1/answer",
+    "body": {
+      "step_id": 1,
+      "answer": "32"
+    }
+  },
+  "response_status": 200,
+  "response": {
+    "correct": true,
+    "run": {
+      "id": 1,
+      "quest_id": 1,
+      "title": "Сигнал из обсерватории",
+      "category": "Логика",
+      "current": 1,
+      "total": 4,
+      "mistakes": 0,
+      "hints": 0,
+      "score": 100,
+      "finished": false,
+      "started_at": 1796829128,
+      "finished_at": null,
+      "outline": [
+        {
+          "title": "Письмо смотрителя",
+          "done": true,
+          "active": false
+        },
+        {
+          "title": "Три переключателя",
+          "done": false,
+          "active": true
+        },
+        {
+          "title": "Зеркальная комната",
+          "done": false,
+          "active": false
+        },
+        {
+          "title": "Последняя частота",
+          "done": false,
+          "active": false
+        }
+      ],
+      "step": {
+        "id": 2,
+        "title": "Три переключателя",
+        "question": "В журнале оставлена запись: «Я горю, пока меня кормят, и умираю, если напоить». Что это? Ответьте одним словом.",
+        "has_hint": true,
+        "hint_used": false,
+        "hint": null
+      }
+    }
+  }
+}
