@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-10T16:16:02.310705+00:00",
+  "requests": 200,
+  "concurrency": 8,
+  "errors": 0,
+  "duration_seconds": 0.837,
+  "requests_per_second": 238.86,
+  "p50_ms": 31.99,
+  "p95_ms": 46.92,
+  "max_ms": 69.0,
+  "p95_budget_ms": 1500,
+  "scope": "Local read-only health/catalog workload, not capacity certification",
+  "passed": true
+}

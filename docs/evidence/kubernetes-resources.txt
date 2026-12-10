@@ -1,0 +1,10 @@
+NAME                            READY   STATUS    RESTARTS      AGE
+pod/postgres-d7d5bfd55-r87fm    1/1     Running   0             24s
+pod/questlab-7b5b9b7c7c-6vpds   1/1     Running   2 (18s ago)   24s
+
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/questlab-postgres   Bound    pvc-054359da-9c96-4374-8124-59f55c1878a9   1Gi        RWO            standard       <unset>                 24s
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/postgres   ClusterIP   10.96.232.159   <none>        5432/TCP   24s
+service/questlab   ClusterIP   10.96.25.183    <none>        8000/TCP   24s

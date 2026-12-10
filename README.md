@@ -1,15 +1,20 @@
+## Итоговая сдача: десять этапов
+
+Отчёт и приложение: `report/`. Матрица реализации: [docs/lifecycle.md](docs/lifecycle.md), актуальные свидетельства: [docs/verification.md](docs/verification.md).
+44 теста на SQLite и PostgreSQL; live GigaChat draft/refine/hint; нагрузка, HTTP-защита, dependency/source audit, реальный Prometheus и backup/restore. CI развёртывает временный Kubernetes и доставляет проверенный Docker-образ и исходники в скачиваемом артефакте Actions. [Архив для преподавателя](https://github.com/uliannnna/questlab/releases/tag/teacher-v1.0.0) не содержит .env и личных ключей. Постоянный HTTPS-сервер требует отдельной инфраструктуры.
+
 # КвестЛаб
 
 Полноценный учебный конструктор линейных квестов: браузерный интерфейс, FastAPI,
 реляционная база данных, сессии, серверная проверка ответов и Docker Compose.
 Версия 1.1. Локальная проверка Docker/PostgreSQL и GitHub CI: 10 декабря 2026 года.
 
-Репозиторий: https://github.com/uliannnna/questlab (private).
+Репозиторий: https://github.com/uliannnna/questlab (public).
 
 Отчёт: [PDF](report/QuestLab_report.pdf), [Word](report/QuestLab_report.docx).
 Приложение с промптами и развёрнутыми результатами: [PDF](report/QuestLab_appendix.pdf), [Word](report/QuestLab_appendix.docx).
 
-Успешный CI: https://github.com/uliannnna/questlab/actions/runs/48567296301.
+Успешный CI: https://github.com/uliannnna/questlab/actions/runs/48590931447.
 Текущий Docker-экземпляр: http://127.0.0.1:8001 (порт 8000 занят ранее запущенным SQLite-экземпляром).
 
 ## Docker на Windows одной кнопкой
@@ -179,7 +184,7 @@ node --check app/static/app.js
 TEST_DATABASE_URL='postgresql+psycopg://user:password@localhost/questlab_test' python -m pytest -q
 ```
 
-Не направляйте `TEST_DATABASE_URL` на рабочую БД. После исправлений пройден 41 тест PostgreSQL на отдельной questlab_test и 41 тест SQLite. Workflow в `.github/workflows/ci.yml` успешно выполнен на GitHub: https://github.com/uliannnna/questlab/actions/runs/48567296301.
+Не направляйте `TEST_DATABASE_URL` на рабочую БД. После исправлений пройден 44 теста PostgreSQL на отдельной одноразовой БД и 44 теста SQLite. Workflow в `.github/workflows/ci.yml` успешно выполнен на GitHub: https://github.com/uliannnna/questlab/actions/runs/48590931447.
 Вспомогательный `scripts/check_postgres.py` использует необязательный пакет pgserver
 для одноразовой локальной БД; он не нужен для запуска приложения.
 
@@ -217,7 +222,7 @@ cookie, в БД — только его SHA-256. Пароли хэшируютс
 - Базовый rate limit, CSP и тесты не заменяют внешний аудит безопасности.
 - `upgrade_schema()` создаёт таблицы и добавляет сюжетные поля старой версии.
   При сложных изменениях и нескольких репликах нужна полноценная миграция Alembic.
-- Нагрузочные испытания, SLA и проверка на реальных телефонах не проводились.
+- Базовая нагрузка проверена: 200 чтений, 8 клиентов, 0 ошибок, p95 213.36 мс. SLA и физические телефоны отдельно не проверены.
 - GigaChat используется в продукте для генерации, доработки и ИИ-наводок.
   Проверка ответов детерминированная; сохранённые квесты работают без API.
 - Ключи и квоты текущей сессии находятся в памяти одного процесса. После
@@ -234,10 +239,8 @@ cookie, в БД — только его SHA-256. Пароли хэшируютс
 - `docs/criteria.md` — что подтверждено и какие проверки остаются открытыми.
 - `docs/solutions.md` — решения 18 этапов для автора (спойлеры).
 
-Репозиторий опубликован: https://github.com/uliannnna/questlab (private; для чтения нужен доступ владельца). Отчёт и приложение доступны в report/. Реальный ключ GigaChat и `.env` не публикуются.
+Репозиторий опубликован: https://github.com/uliannnna/questlab (public; просмотр и скачивание без входа). Отчёт и приложение доступны в report/. Реальный ключ GigaChat и `.env` не публикуются.
 
-Для пересборки документов нужны дополнительные `python-docx`, `matplotlib`, `Pillow`
-(они не нужны приложению): `python scripts/build_diagrams.py`, затем
-`python scripts/build_report.py` и `python scripts/build_submission.py`.
+Актуальные редактируемые источники отчёта — файлы Word в `report/`; их PDF-версии экспортированы и визуально проверены. Скрипты `build_report.py` и `build_submission.py` относятся к первоначальной генерации и могут перезаписать финальные дополнения; для текущей сдачи используйте готовые Word/PDF.
 В `docs/toc-pages.json` номера содержания относятся к текущей проверенной PDF-вёрстке;
 после изменения объёма документа их нужно сверить заново.

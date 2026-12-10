@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-10T16:16:01.396768+00:00",
+  "checks": {
+    "security_headers": true,
+    "api_not_cached": true,
+    "anonymous_author_rejected": true,
+    "cross_origin_write_rejected": true,
+    "oversized_body_rejected": true,
+    "sql_injection_login_rejected": true,
+    "owner_cookie_httponly_samesite": true,
+    "other_cookie_httponly_samesite": true,
+    "foreign_quest_read_rejected": true,
+    "foreign_publish_rejected": true,
+    "catalog_does_not_expose_answers": true,
+    "active_run_does_not_expose_answers": true,
+    "foreign_run_rejected": true,
+    "logout_revokes_session": true
+  },
+  "passed": true,
+  "scope": "Targeted controls; not a penetration-test certificate"
+}

@@ -77,7 +77,9 @@ jobs:
       - name: Prepare verified delivery artifacts
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          docker save questlab:test | gzip > test-results/questlab-image.tar.gz
+          docker tag questlab:test questlab:sha-${{ github.sha }}
+          docker save questlab:sha-${{ github.sha }} | gzip > test-results/questlab-image.tar.gz
+          echo '${{ github.sha }}' > test-results/SOURCE_COMMIT.txt
           git archive --format=zip --prefix=QuestLab/ HEAD > test-results/questlab-source.zip
           sha256sum test-results/questlab-image.tar.gz test-results/questlab-source.zip > test-results/SHA256SUMS.txt
       - name: Preserve verification evidence

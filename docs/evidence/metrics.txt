@@ -1,0 +1,8 @@
+# HELP questlab_http_requests_total Completed HTTP requests.
+# TYPE questlab_http_requests_total counter
+questlab_http_requests_total{status_class="2xx"} 209
+questlab_http_requests_total{status_class="4xx"} 8
+# HELP questlab_http_request_duration_seconds Request duration.
+# TYPE questlab_http_request_duration_seconds summary
+questlab_http_request_duration_seconds_sum 2.605699
+questlab_http_request_duration_seconds_count 217
