@@ -2,6 +2,7 @@
 No disabled TLS validation, credential logging, or canned 'AI' responses.
 """
 import json
+import asyncio
 import os
 import re
 import ssl
@@ -11,6 +12,8 @@ import uuid
 from pathlib import Path
 from dataclasses import dataclass
 import httpx
+
+COMPLETION_TIMEOUT_SECONDS=180
 
 
 class LLMError(Exception):
@@ -40,6 +43,8 @@ class GigaChatClient:
         if not ca_path and bundled.exists():ca_path=str(bundled)
         if ca_path:
             context.load_verify_locations(cafile=ca_path)
+        self._ssl_context=context
+        self._transport=transport
         self.http=httpx.Client(verify=context,timeout=httpx.Timeout(180,connect=15),transport=transport)
 
     def close(self):
@@ -79,19 +84,29 @@ class GigaChatClient:
         if isinstance(error,httpx.TimeoutException):return LLMError('GigaChat не ответил вовремя. Черновик не изменён; попробуйте позже.')
         return LLMError('Нет соединения с GigaChat. Проверьте доступ сервера к API.')
 
+    def _chat_response(self,payload,token,deadline):
+        async def send():
+            async with httpx.AsyncClient(verify=self._ssl_context,timeout=httpx.Timeout(180,connect=15),
+                                         transport=self._transport) as client:
+                async with asyncio.timeout(max(0,deadline-time.monotonic())):
+                    return await client.post(self.base_url+'/chat/completions',
+                                             headers={'Authorization':'Bearer '+token},json=payload)
+        try:return asyncio.run(send())
+        except TimeoutError:
+            raise LLMError('GigaChat не завершил запрос за 3 минуты. Черновик не изменён; автоматического повтора нет.')
+
     def complete(self,system,user,max_tokens=4500,response_schema=None):
         started=time.perf_counter()
+        deadline=time.monotonic()+COMPLETION_TIMEOUT_SECONDS
         try:
             payload={'model':self.model,'messages':[{'role':'system','content':system},{'role':'user','content':user}],
                      'temperature':0.65,'max_tokens':max_tokens,'stream':False}
             if response_schema is not None:
                 payload['response_format']={'type':'json_schema','schema':response_schema,'strict':True}
-            response=self.http.post(self.base_url+'/chat/completions',
-                                    headers={'Authorization':'Bearer '+self._access_token()},json=payload)
+            response=self._chat_response(payload,self._access_token(),deadline)
             if response.status_code==401:
                 self._expires=0
-                response=self.http.post(self.base_url+'/chat/completions',
-                                        headers={'Authorization':'Bearer '+self._access_token()},json=payload)
+                response=self._chat_response(payload,self._access_token(),deadline)
             data=self._checked(response)
             text=data.get('choices',[{}])[0].get('message',{}).get('content')
             if not isinstance(text,str) or not text.strip():raise LLMError('GigaChat не вернул текст.')

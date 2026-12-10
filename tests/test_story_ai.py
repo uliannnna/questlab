@@ -1,4 +1,5 @@
 import json
+import asyncio
 import time
 import uuid
 import httpx
@@ -133,6 +134,22 @@ def test_ai_invalid_json_does_not_replace_or_publish(client,app):
 def test_json_reply_rejects_ambiguous_or_malformed_blocks():
     for reply in ['```json\n{}\n```\n```json\n{}\n```','```json\n{"title":\n```']:
         with pytest.raises(LLMError):parse_json_reply(reply)
+
+
+def test_gigachat_completion_deadline_cancels_without_retry(monkeypatch):
+    import app.llm as llm
+    monkeypatch.setattr(llm,'COMPLETION_TIMEOUT_SECONDS',0.02)
+    calls=[]
+    async def slow_response(request):
+        calls.append(request.url.path)
+        await asyncio.sleep(10)
+        return httpx.Response(200,json={})
+    provider=GigaChatClient('fixture-key-not-real',transport=httpx.MockTransport(slow_response))
+    provider._token='fixture-token';provider._expires=time.time()+1800
+    try:
+        with pytest.raises(LLMError,match='3 минуты'):provider.complete('system','user')
+        assert calls==['/v1/chat/completions']
+    finally:provider.close()
 
 
 def test_credentials_are_scoped_to_session_even_for_same_account(client,app):
