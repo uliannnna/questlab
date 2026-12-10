@@ -1,0 +1,13 @@
+groups:
+  - name: questlab
+    rules:
+      - alert: QuestLabUnavailable
+        expr: up{job="questlab"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: 'QuestLab scrape unavailable for one minute'}
+      - alert: QuestLabServerErrors
+        expr: sum(rate(questlab_http_requests_total{status_class="5xx"}[5m])) / clamp_min(sum(rate(questlab_http_requests_total[5m])), 0.001) > 0.05
+        for: 2m
+        labels: {severity: warning}
+        annotations: {summary: 'More than 5% server errors'}

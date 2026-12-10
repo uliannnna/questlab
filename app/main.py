@@ -23,6 +23,7 @@ from .schemas import (Registration, Credentials, QuestInput, JoinInput, AnswerIn
                       AIDraftInput, AIHintInput, AIConnectionInput, quest_generation_schema)
 from .security import hash_password, verify_password, normalize_answer, token_digest
 from .llm import GigaChatClient, LLMError, parse_json_reply, AUTHOR_SYSTEM, HINT_SYSTEM
+from .telemetry import Metrics
 from pydantic import ValidationError
 
 STATIC = Path(__file__).parent / 'static'
@@ -93,6 +94,25 @@ def create_app(database_url=None, seed_demo=None):
         if request.url.path.startswith('/api'):
             response.headers['Cache-Control'] = 'no-store'
         return response
+
+    metrics = Metrics()
+
+    @app.middleware('http')
+    async def record_metrics(request, call_next):
+        started = time.monotonic()
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+            return response
+        finally:
+            if request.url.path != '/metrics':
+                metrics.observe(status, time.monotonic() - started)
+
+    @app.get('/metrics', include_in_schema=False)
+    def prometheus_metrics():
+        return Response(metrics.render(), media_type='text/plain; version=0.0.4',
+                        headers={'Cache-Control': 'no-store'})
 
     def get_db():
         with factory() as db:

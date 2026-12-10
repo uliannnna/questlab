@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: questlab-postgres, namespace: questlab}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, namespace: questlab}
+spec:
+  selector: {app: questlab-postgres}
+  ports: [{port: 5432, targetPort: 5432}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: postgres, namespace: questlab}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: questlab-postgres}}
+  template:
+    metadata: {labels: {app: questlab-postgres}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          env:
+            - {name: POSTGRES_DB, value: questlab}
+            - {name: POSTGRES_USER, value: questlab}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: questlab-secrets, key: postgres-password}}
+          ports: [{containerPort: 5432}]
+          resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: '1', memory: 512Mi}}
+          readinessProbe:
+            exec: {command: [pg_isready, -U, questlab, -d, questlab]}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts: [{name: database, mountPath: /var/lib/postgresql/data}]
+      volumes:
+        - name: database
+          persistentVolumeClaim: {claimName: questlab-postgres}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: questlab, namespace: questlab}
+spec:
+  selector: {app: questlab}
+  ports: [{port: 8000, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: questlab, namespace: questlab}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: questlab}}
+  template:
+    metadata:
+      labels: {app: questlab}
+      annotations: {prometheus.io/scrape: 'true', prometheus.io/port: '8000', prometheus.io/path: /metrics}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsNonRoot: true, runAsUser: 10001, runAsGroup: 10001, fsGroup: 10001, seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: app
+          image: questlab:test
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: questlab-secrets, key: database-url}}
+            - {name: SEED_DEMO, value: 'false'}
+            - {name: COOKIE_SECURE, value: 'false'}
+          ports: [{containerPort: 8000}]
+          resources: {requests: {cpu: 100m, memory: 128Mi}, limits: {cpu: '1', memory: 512Mi}}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+          startupProbe: {httpGet: {path: /api/health, port: 8000}, periodSeconds: 5, failureThreshold: 36}
+          readinessProbe: {httpGet: {path: /api/health, port: 8000}, periodSeconds: 10}
+          livenessProbe: {tcpSocket: {port: 8000}, periodSeconds: 15}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
