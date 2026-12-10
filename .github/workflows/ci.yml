@@ -8,7 +8,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-      packages: write
     services:
       postgres:
         image: postgres:17-alpine
@@ -75,18 +74,12 @@ jobs:
           python scripts/security_check.py --output test-results/kubernetes-security.json
           python scripts/load_check.py --output test-results/kubernetes-load.json
           kubectl -n questlab get pods,pvc,services > test-results/kubernetes-resources.txt
-      - name: Deliver verified container to GHCR
+      - name: Prepare verified delivery artifacts
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          IMAGE=ghcr.io/${{ github.repository }}
-          docker tag questlab:test "$IMAGE:sha-${{ github.sha }}"
-          docker tag questlab:test "$IMAGE:latest"
-          docker push "$IMAGE:sha-${{ github.sha }}"
-          docker push "$IMAGE:latest"
-          docker logout ghcr.io
+          docker save questlab:test | gzip > test-results/questlab-image.tar.gz
+          git archive --format=zip --prefix=QuestLab/ HEAD > test-results/questlab-source.zip
+          sha256sum test-results/questlab-image.tar.gz test-results/questlab-source.zip > test-results/SHA256SUMS.txt
       - name: Preserve verification evidence
         if: always()
         uses: actions/upload-artifact@v4

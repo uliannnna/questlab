@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-10T16:15:01.693145+00:00",
+  "passed": true,
+  "dump_bytes": 70107,
+  "restored_database": "questlab_restore_check_4ac53a988231",
+  "matching_row_counts": {
+    "ai_generations": 4,
+    "attempts": 3,
+    "quests": 4,
+    "runs": 2,
+    "sessions": 9,
+    "steps": 21,
+    "users": 2
+  },
+  "original_database_modified": false,
+  "backup_contents_published": false
+}

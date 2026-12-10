@@ -1,0 +1,13 @@
+{
+  "targets": [
+    {
+      "job": "questlab",
+      "health": "up",
+      "lastError": ""
+    }
+  ],
+  "rule_groups": [
+    "questlab"
+  ],
+  "passed": true
+}
