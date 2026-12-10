@@ -96,7 +96,7 @@ def connect(client):
 def test_ai_create_refine_history_and_manual_publish(client,app):
     register(client)
     draft=BODY|{'prologue':'Завязка расследования','epilogue':'Разгадка тайны'}
-    seen=mock_provider(app,[json.dumps(draft),json.dumps(draft|{'title':'Уточнённая история'})])
+    seen=mock_provider(app,['Вот черновик:\n```json\n'+json.dumps(draft)+'\n```\nПроверьте решения.',json.dumps(draft|{'title':'Уточнённая история'})])
     connect(client)
     body={'theme':'История о запертой комнате','step_count':3,'genre':'Детектив','instruction':'Свяжи улики'}
     r=client.post('/api/ai/draft',json=body)
@@ -110,6 +110,11 @@ def test_ai_create_refine_history_and_manual_publish(client,app):
     assert history[0]['input_tokens']==200 and history[0]['output_tokens']==100
     assert 'fixture-key' not in json.dumps(history)
     assert sum(path.endswith('/oauth') for path,_ in seen)==1
+    request=json.loads(next(req.content for path,req in seen if path.endswith('/chat/completions')))
+    assert request['response_format']['type']=='json_schema'
+    assert request['response_format']['strict'] is True
+    assert request['response_format']['schema']['properties']['steps']['minItems']==3
+    assert request['response_format']['schema']['properties']['steps']['maxItems']==3
     saved=client.post('/api/author/quests',json=result.json()['draft']).json()
     assert not saved['published'] and client.get('/api/quests').json()==[]
 
@@ -119,6 +124,15 @@ def test_ai_invalid_json_does_not_replace_or_publish(client,app):
     r=client.post('/api/ai/draft',json={'theme':'Сюжет с ложной уликой','step_count':3})
     assert r.status_code==503
     assert client.get('/api/author/quests').json()==[]
+    history=client.get('/api/ai/history').json()
+    assert history[0]['kind']=='invalid' and history[0]['result']['text']=='not JSON'
+    assert history[0]['input_tokens']==200 and history[0]['output_tokens']==100
+    assert 'fixture-key' not in json.dumps(history)
+
+
+def test_json_reply_rejects_ambiguous_or_malformed_blocks():
+    for reply in ['```json\n{}\n```\n```json\n{}\n```','```json\n{"title":\n```']:
+        with pytest.raises(LLMError):parse_json_reply(reply)
 
 
 def test_credentials_are_scoped_to_session_even_for_same_account(client,app):

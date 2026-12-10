@@ -282,12 +282,14 @@ def create_app(database_url=None, seed_demo=None):
         user = current_user(request, db)
         client = ai_client(request)
         lock = reserve_ai(user.id)
+        schema = QuestInput.model_json_schema()
+        schema['properties']['steps'].update(minItems=data.step_count, maxItems=data.step_count)
         prompt = json.dumps({'theme': data.theme, 'genre': data.genre, 'step_count': data.step_count,
                               'instruction': data.instruction,
                               'previous_draft': data.draft.model_dump() if data.draft else None,
-                              'required_output_schema': QuestInput.model_json_schema()}, ensure_ascii=False)
+                              'required_output_schema': schema}, ensure_ascii=False)
         try:
-            output = client.complete(AUTHOR_SYSTEM, prompt)
+            output = client.complete(AUTHOR_SYSTEM, prompt, response_schema=schema)
             parsed = parse_json_reply(output.text)
             generated = QuestInput.model_validate(parsed)
             if len(generated.steps) != data.step_count:
@@ -297,8 +299,14 @@ def create_app(database_url=None, seed_demo=None):
                                    {'draft': payload, 'status': 'valid'}, db)
             return {'draft': payload, 'generation': meta, 'review_required': True}
         except ValidationError:
+            if 'output' in locals():
+                save_generation(user, 'invalid', prompt, output,
+                                {'status': 'invalid_schema', 'text': output.text}, db)
             raise HTTPException(502, 'Ответ GigaChat не соответствует структуре квеста. Черновик не изменён; уточните запрос.')
         except LLMError as error:
+            if 'output' in locals():
+                save_generation(user, 'invalid', prompt, output,
+                                {'status': 'invalid_reply', 'text': output.text}, db)
             raise HTTPException(503, str(error))
         finally:
             lock.release()
