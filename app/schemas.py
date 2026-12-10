@@ -42,9 +42,27 @@ class QuestInput(StrictModel):
     @field_validator('category')
     @classmethod
     def category_value(cls, value):
-        if value not in ['Логика', 'Технологии', 'Обучение', 'Приключение', 'Детектив', 'Фантастика', 'Мистика']:
-            raise ValueError('Неизвестная категория')
-        return value
+        for category in ['Логика', 'Технологии', 'Обучение', 'Приключение', 'Детектив', 'Фантастика', 'Мистика']:
+            if value.casefold()==category.casefold():return category
+        raise ValueError('Неизвестная категория')
+
+
+def quest_generation_schema(step_count):
+    """Small provider grammar; full constraints are validated by QuestInput afterwards."""
+    full=QuestInput.model_json_schema()
+    def simplify(node):
+        if '$ref' in node:
+            return simplify(full['$defs'][node['$ref'].rsplit('/',1)[1]])
+        result={key:node[key] for key in ('type','additionalProperties') if key in node}
+        if 'properties' in node:
+            result['properties']={name:simplify(value) for name,value in node['properties'].items()}
+            result['required']=list(result['properties'])
+        if 'items' in node:result['items']=simplify(node['items'])
+        return result
+    schema=simplify(full)
+    schema['properties']['category']['enum']=['Логика','Технологии','Обучение','Приключение','Детектив','Фантастика','Мистика']
+    schema['properties']['steps'].update(minItems=step_count,maxItems=step_count)
+    return schema
 
 
 class JoinInput(StrictModel):

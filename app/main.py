@@ -20,7 +20,7 @@ from sqlalchemy.exc import IntegrityError
 
 from .database import Base, User, Session, Quest, Step, Run, Attempt, AIGeneration, make_database
 from .schemas import (Registration, Credentials, QuestInput, JoinInput, AnswerInput, HintInput,
-                      AIDraftInput, AIHintInput, AIConnectionInput)
+                      AIDraftInput, AIHintInput, AIConnectionInput, quest_generation_schema)
 from .security import hash_password, verify_password, normalize_answer, token_digest
 from .llm import GigaChatClient, LLMError, parse_json_reply, AUTHOR_SYSTEM, HINT_SYSTEM
 from pydantic import ValidationError
@@ -225,7 +225,7 @@ def create_app(database_url=None, seed_demo=None):
         current_user(request, db)
         client = ai_clients.get(ai_key(request))
         return {'provider': 'GigaChat', 'connected': bool(client or os.getenv('GIGACHAT_CREDENTIALS')),
-                'model': client.model if client else os.getenv('GIGACHAT_MODEL', 'GigaChat'),
+                'model': client.model if client else os.getenv('GIGACHAT_MODEL', 'GigaChat-2'),
                 'credentials_storage': 'session-memory'}
 
     @app.post('/api/ai/connection')
@@ -282,8 +282,7 @@ def create_app(database_url=None, seed_demo=None):
         user = current_user(request, db)
         client = ai_client(request)
         lock = reserve_ai(user.id)
-        schema = QuestInput.model_json_schema()
-        schema['properties']['steps'].update(minItems=data.step_count, maxItems=data.step_count)
+        schema = quest_generation_schema(data.step_count)
         prompt = json.dumps({'theme': data.theme, 'genre': data.genre, 'step_count': data.step_count,
                               'instruction': data.instruction,
                               'previous_draft': data.draft.model_dump() if data.draft else None,

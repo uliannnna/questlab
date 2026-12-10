@@ -1,0 +1,71 @@
+{
+  "checked_at": "2026-12-10T15:09:01.084363+00:00",
+  "archive": "QuestLab_for_teacher.zip",
+  "key_source": ".env only; no UI connection request",
+  "health": {
+    "status": "ok",
+    "version": "1.1.0",
+    "database": "postgresql"
+  },
+  "env_key_loaded": true,
+  "configured_model": "GigaChat-2",
+  "model_check": {
+    "oauth_models": "success",
+    "model_available": true,
+    "configured_model": "GigaChat-2",
+    "available_models": [
+      "GigaChat-2",
+      "GigaChat-2-Max",
+      "GigaChat-2-Pro",
+      "GigaChat-3-Lightning",
+      "GigaChat-3-Pro",
+      "GigaChat-3-Ultra",
+      "Embeddings",
+      "Embeddings-2",
+      "EmbeddingsGigaR",
+      "GigaEmbeddings-3B-2025-09"
+    ]
+  },
+  "generation_http_status": 200,
+  "generation_duration_seconds": 2.18,
+  "generation": "success",
+  "generation_meta": {
+    "id": 2,
+    "model": "GigaChat-2:2.0.30.01",
+    "input_tokens": 284,
+    "output_tokens": 322,
+    "duration_ms": 2113,
+    "source": "gigachat"
+  },
+  "draft": {
+    "title": "Исчезновение артефакта",
+    "description": "Помоги следователю найти украденную историческую запись.",
+    "prologue": "Вы — стажёр музея. Вечером обнаружили исчезновение важной исторической записи об уникальном экспонате. Следуйте указаниям инспектора.",
+    "epilogue": "Запись найдена. Экспонат снова внесён в каталог. Вы получили повышение.",
+    "category": "Детектив",
+    "minutes": 30,
+    "steps": [
+      {
+        "title": "Поиск записей",
+        "question": "Где обычно хранятся исторические записи об экспонатах?",
+        "answer": "Каталог",
+        "hint": "Посмотрите, где находятся остальные документы.",
+        "reveal": "Исторические записи всегда хранятся в отдельном каталоге музея."
+      },
+      {
+        "title": "Проверка камер",
+        "question": "Какие камеры видеонаблюдения установлены в музее?",
+        "answer": "Внешние и внутренние",
+        "hint": "Проверьте записи всех установленных камер.",
+        "reveal": "Камеры зафиксировали движение возле каталога в ночь исчезновения."
+      },
+      {
+        "title": "Подозрительные сотрудники",
+        "question": "Кто имел доступ к каталогу в указанное время?",
+        "answer": "Новое пополнение",
+        "hint": "Рассмотрите сотрудников, недавно принятых на работу.",
+        "reveal": "Недавно принятый сотрудник имел доступ к каталогу и совпал по времени с камерами наблюдения."
+      }
+    ]
+  }
+}

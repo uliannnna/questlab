@@ -33,7 +33,7 @@ class GigaChatClient:
     def __init__(self, credentials, scope=None, transport=None):
         self._credentials=credentials.removeprefix('Basic ').strip()
         self.scope=scope or os.getenv('GIGACHAT_SCOPE','GIGACHAT_API_PERS')
-        self.model=os.getenv('GIGACHAT_MODEL','GigaChat')
+        self.model=os.getenv('GIGACHAT_MODEL','GigaChat-2')
         self.base_url=os.getenv('GIGACHAT_BASE_URL','https://api.giga.chat/v1').rstrip('/')
         self.oauth_url=os.getenv('GIGACHAT_OAUTH_URL','https://ngw.devices.sberbank.ru:9443/api/v2/oauth')
         self._token=None;self._expires=0;self._lock=threading.Lock()

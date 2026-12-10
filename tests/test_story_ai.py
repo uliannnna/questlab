@@ -96,13 +96,14 @@ def connect(client):
 
 def test_ai_create_refine_history_and_manual_publish(client,app):
     register(client)
-    draft=BODY|{'prologue':'Завязка расследования','epilogue':'Разгадка тайны'}
+    draft=BODY|{'prologue':'Завязка расследования','epilogue':'Разгадка тайны','category':'логика'}
     seen=mock_provider(app,['Вот черновик:\n```json\n'+json.dumps(draft)+'\n```\nПроверьте решения.',json.dumps(draft|{'title':'Уточнённая история'})])
     connect(client)
     body={'theme':'История о запертой комнате','step_count':3,'genre':'Детектив','instruction':'Свяжи улики'}
     r=client.post('/api/ai/draft',json=body)
     assert r.status_code==200,r.text
     assert r.json()['review_required'] and r.json()['generation']['source']=='gigachat'
+    assert r.json()['draft']['category']=='Логика'
     assert client.get('/api/author/quests').json()==[]
     result=client.post('/api/ai/draft',json=body|{'draft':r.json()['draft'],'instruction':'Измени название'})
     assert result.status_code==200 and result.json()['draft']['title']=='Уточнённая история'
@@ -116,6 +117,8 @@ def test_ai_create_refine_history_and_manual_publish(client,app):
     assert request['response_format']['strict'] is True
     assert request['response_format']['schema']['properties']['steps']['minItems']==3
     assert request['response_format']['schema']['properties']['steps']['maxItems']==3
+    assert '$ref' not in json.dumps(request['response_format']['schema'])
+    assert request['response_format']['schema']['properties']['title']=={'type':'string'}
     saved=client.post('/api/author/quests',json=result.json()['draft']).json()
     assert not saved['published'] and client.get('/api/quests').json()==[]
 
@@ -134,6 +137,17 @@ def test_ai_invalid_json_does_not_replace_or_publish(client,app):
 def test_json_reply_rejects_ambiguous_or_malformed_blocks():
     for reply in ['```json\n{}\n```\n```json\n{}\n```','```json\n{"title":\n```']:
         with pytest.raises(LLMError):parse_json_reply(reply)
+
+
+def test_simpler_provider_schema_keeps_server_validation(client,app):
+    register(client)
+    oversized=BODY|{'steps':[BODY['steps'][0]|{'answer':'x'*201}]*3}
+    mock_provider(app,[json.dumps(oversized)]);connect(client)
+    response=client.post('/api/ai/draft',json={'theme':'Проверка ограничений ответа модели','step_count':3})
+    assert response.status_code==502
+    assert client.get('/api/author/quests').json()==[]
+    history=client.get('/api/ai/history').json()
+    assert history[0]['result']['status']=='invalid_schema'
 
 
 def test_gigachat_completion_deadline_cancels_without_retry(monkeypatch):
